@@ -1,0 +1,65 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Affirmative Resolution of Conjectures 3.18 and 4.1 on Generalized Petersen Graphs}, pdfauthor={Linh V. H. Le}}
+
+\title[Conjectures 3.18 and 4.1 on Generalized Petersen Graphs]{Affirmative Resolution of Conjectures 3.18 and 4.1 on Generalized Petersen Graphs}
+\author{Linh V. H. Le}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We resolve Conjectures~3.18 and~4.1 of Garc\'ia-Marco and Knauer (2024) on generalized Petersen graphs $G(n,k)$ affirmatively. First, we rule out the remaining case Lemma~3.17(e) for $2$-generator Cayley monoid representations by showing that alternating outer matchings force $u_{-1-2k} = u_{-1}$. Second, we prove that every proper endomorphism image of a non-bipartite $G(n,k)$ is a retract via a parity-CRT bound $2t + a \le d$ and an explicit unified retraction.
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Setup.}
+For integers $0 < k < n/2$ and $d := \gcd(n,k)$, the generalized Petersen graph $G(n,k)$ has outer rim $V_O = \{u_i\}_{i \in \mathbb{Z}_n}$, inner rims $V_I = \{v_i\}_{i \in \mathbb{Z}_n}$, outer edges $u_i u_{i+1}$, inner edges $v_i v_{i+k}$, spokes $u_i v_i$, and mod-$d$ fibers $I_r = \{v_i : i \equiv r \pmod d\}$, $U_r = \{u_i : i \equiv r \pmod d\}$ (indices mod~$n$). All results below follow the notation of~\cite{GMK24} (in particular rotation $\alpha$, reflection $\beta$, Theorem~2.1, Corollary~2.9, Lemma~3.17, and Proposition~3.20).
+
+\medskip
+\noindent\textbf{1. Conjecture 3.18 (ruling out Lemma~3.17(e)).}
+Suppose $G(n,k) \cong \mathrm{Cay}(M, \{g,h\})$ for a monoid $M$ with $d \ge 2$, $m := n/d \ge 3$, and left-translation action $\lambda_g = \alpha^{\mu k}$ ($\mu \in \{\pm 1\}$). Rotating puts $e = v_0$, $g = v_{\mu k}$ ($g^m = e$), and $h = u_0 \notin \{e, g^{\pm 1}\}$. Right multiplications $R_g(x) := xg$ ($R_g^m = \mathrm{id}$) and $R_h(x) := xh$ commute with every $\lambda_z$, hence with $\langle \alpha^k \rangle = \langle \alpha^d \rangle$.
+\begin{itemize}[leftmargin=1.3em,itemsep=4pt,topsep=3pt]
+\item \emph{Left ideal $Mh = V_O$:} By $\alpha^d$-equivariance and $m < n$, each $R_g$-orbit is a fixed point, a $2$-cycle, or an inner $m$-cycle $I_r$ rotated by $\alpha^{\pm k}$ ($R_g^2|_{V_O} = \mathrm{id}$). Degree~$3$ rules out $hg = h$ (else $\mathrm{Im}(R_h) \subseteq \mathrm{Fix}(R_g)$ forces $R_g|_{V_O} = \mathrm{id}$, contradicting Proposition~3.20). Reflecting by $\beta$ gives $hg = u_1$ and $hg^{\pm 2} = h$, so $R_g^2 = \mathrm{id}$ on $Mh$ and $\lambda_h \circ \alpha^{2k} = \lambda_h$. Every $I_r$ is $R_g$-rotated (else $R_h|_{I_r} = \alpha^{\pm k}$ yields an $\alpha^{2k}$-invariant $R_h$-cycle on which $\lambda_h$ is injective), forcing $R_h(v_i) = u_i$ and $Mh = V_O$.
+\item \emph{Alternating outer matchings:} With $R_g(v_i) = v_{i + \nu_i k}$ and $\sigma_i := \mu\nu_i \in \{\pm 1\}$ ($\sigma_0 = +1$), $v_i g = g^{\sigma_i} v_i$ gives $\lambda_{v_i}(u_j) = u_{i + \sigma_i j}$ along the $\le d$-step walk $(u_0,\dots,u_d)$. Commuting $\lambda_{v_i}$ with $R_g, R_h$ at $u_0$ yields $R_g(u_i) = u_{i + \sigma_i}$; then $R_g^2|_{V_O} = \mathrm{id}$ forces $\sigma_i = (-1)^i$, $R_g(u_i) = u_{i + (-1)^i}$, and $R_h(u_i) = u_{i - (-1)^i}$ ($h^2 = u_{-1}$). Thus $(R_h \circ R_g)(u_i) = u_{i + 2(-1)^i}$, giving $h(gh)^k = u_{2k} = \alpha^{2k}(h) = g^{2\mu}h$ and
+\[
+  \setlength{\fboxsep}{4.5pt}
+  \boxed{u_{-1 - 2k} = h^2(gh)^k = h(g^{2\mu}h) = (hg^{2\mu})h = h^2 = u_{-1},}
+\]
+contradicting $0 < 2k < n$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{2. Conjecture 4.1 (non-bipartite endomorphism images are retracts).}
+Let $\varphi \in \mathrm{End}(G(n,k))$ have proper image $S := \varphi(V) \subsetneq V$ with $G(n,k)$ non-bipartite. By Theorem~2.1 and Corollary~2.9, either $k = 1$ ($n$ odd, $S \in \{V_O, V_I\}$ retracting via $v_i \mapsto u_{i+1}$ or $u_i \mapsto v_{i+1}$), or $d \ge 2$ with odd girth $g := n/d$ and spoke-free $g$-cycles; choosing $\tilde{k} \in \{k, n-k\}$ gives $a\tilde{k} \equiv d \pmod n$, $0 < a < g$, $a \equiv d \pmod 2$, $a \le d$.
+\begin{itemize}[leftmargin=1.3em,itemsep=4pt,topsep=3pt]
+\item \emph{Image families and parity-CRT bound:} Each $I_r$ maps onto some $I_{\sigma(r)}$ and $U_r$ into $I_{\sigma(r)} \cup U_{\sigma(r)}$, with $(\sigma(r+1) - \sigma(r)) \bmod d \in \{0, \pm 1\}$ and $U_{\sigma(r)} \cup U_{\sigma(r+1)} \subseteq S$ when $\sigma(r+1) \ne \sigma(r)$. Hence $t := |\sigma(\mathbb{Z}_d)| < d$, and up to rotation $S$ is $I_0$ (retracting by~(4)), a sun $I_0 \cup A$ ($\emptyset \ne A \subseteq U_0$, $t = 1$), or a band $\bigcup_{m=0}^{t-1}(I_m \cup U_m)$ ($2 \le t < d$). Any $(M \ge 1)$-step walk in $I_s \cup U_s$ between $U_s$-vertices uses $\ge 2$ spokes (even count), so its inner shift $\Delta \in \mathbb{Z}$ satisfies $M \ge 2 + |\Delta|$ and $\Delta \equiv M \pmod 2$. Cutting $d$-blocks at a $\sigma$-transition (for $t \ge 2$) and summing $\Delta \bmod 2g$ ($\gcd(g,2)=1$) yields $2t + a \le d$; for a sun $t = 1$ with $|A| < g$, spoke adjacency $\varphi(u_{i_0 + jd}) \sim \varphi(v_{i_0 + jd})$ between consecutive $U_0$-hits inductively rules out $a = d$, giving $a \le d - 2$.
+\item \emph{Unified retraction ($2t + a \le d$):} For $i = qd + r$ ($0 \le r < d$) and $\delta := (r - 2t + 1 - a) \bmod 2$ ($\delta = 0$ at $r = d - 1$ since $d - a$ is even), setting $\rho(u_{qd}) := v_{qd+\tilde{k}}$ when $t = 1$ and $u_{qd} \notin A$,
+\[
+  \bigl(\rho(u_{qd+r}),\,\rho(v_{qd+r})\bigr) = \begin{cases}
+    (u_{qd+r},\,v_{qd+r}), & 0 \le r < t,\\
+    (u_{qd+2t-2-r},\,v_{qd+2t-2-r}), & t \le r \le 2t - 2,\\
+    (v_{qd+(r-2t+1)\tilde{k}},\,v_{qd+(r-2t+2)\tilde{k}}), & 2t - 1 \le r \le 2t - 2 + a,\\
+    (v_{(q+1)d+\delta\tilde{k}},\,v_{(q+1)d+(1-\delta)\tilde{k}}), & 2t - 1 + a \le r < d. \qquad \square
+  \end{cases}
+\]
+\end{itemize}
+
+\medskip
+\noindent\textbf{Verification.}
+These proofs were developed with AI assistance and formally verified in Lean~4 without \texttt{sorry} or non-standard axioms~\cite{Le26}.
+
+\begin{thebibliography}{2}
+\bibitem{GMK24}
+I.~Garc\'ia-Marco and K.~Knauer, \emph{Beyond symmetry in generalized Petersen graphs}, J.\ Algebraic Combin.\ \textbf{59} (2024), no.~2, 331--357, \texttt{arXiv:2202.06785}.
+\bibitem{Le26}
+L.~V.~H.~Le, \emph{Lean~4 formalization of Conjectures~3.18 and~4.1 on generalized Petersen graphs}, GitHub repository, 2026, \url{https://github.com/linhle123/garcia-marco-knauer-generalized-petersen}.
+\end{thebibliography}
+
+\end{document}
