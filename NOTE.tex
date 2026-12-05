@@ -1,65 +1,372 @@
-\documentclass[11pt,reqno]{amsart}
-\usepackage[margin=0.95in]{geometry}
+\documentclass[reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amssymb,mathtools,microtype}
 \usepackage{enumitem}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Affirmative Resolution of Conjectures 3.18 and 4.1 on Generalized Petersen Graphs}, pdfauthor={Linh V. H. Le}}
+\setlist{topsep=3pt,itemsep=2pt,parsep=0pt}
+\hypersetup{
+  pdftitle={Affirmative Resolution of Conjectures 3.18 and 4.1 on Generalized Petersen Graphs},
+  pdfauthor={Linh V. H. Le}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Cay}{\mathrm{Cay}}
+\newcommand{\uCay}{\underline{\mathrm{Cay}}}
+\newcommand{\End}{\mathrm{End}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Fix}{\mathrm{Fix}}
+\newcommand{\ImSet}{\mathrm{Im}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\id}{\mathrm{id}}
 
 \title[Conjectures 3.18 and 4.1 on Generalized Petersen Graphs]{Affirmative Resolution of Conjectures 3.18 and 4.1 on Generalized Petersen Graphs}
 \author{Linh V. H. Le}
+\email{vhlinhle@gmail.com}
 \date{December 2026}
+\subjclass[2020]{05C25, 20M30, 05C60}
 
 \begin{document}
 
 \begin{abstract}
-We resolve Conjectures~3.18 and~4.1 of Garc\'ia-Marco and Knauer (2024) on generalized Petersen graphs $G(n,k)$ affirmatively. First, we rule out the remaining case Lemma~3.17(e) for $2$-generator Cayley monoid representations by showing that alternating outer matchings force $u_{-1-2k} = u_{-1}$. Second, we prove that every proper endomorphism image of a non-bipartite $G(n,k)$ is a retract via a parity-CRT bound $2t + a \le d$ and an explicit unified retraction.
+In \emph{Journal of Algebraic Combinatorics}~59 (2024), Garc\'ia-Marco and Knauer (\texttt{arXiv:2202.06785}) conjectured that the generalized Petersen graph $G(n,k)$ ($0 < k < n/2$) is a monoid graph $\Cay(M,C)$ with $|C| = 2$ if and only if $(n,k) \in \{(5,2), (10,3)\}$, $k^2 \equiv 1 \pmod n$, or $k^2 \equiv \pm k \pmod n$ (Conjecture~3.18), and that the image of any endomorphism of a non-bipartite generalized Petersen graph is a retract (Conjecture~4.1). We prove both conjectures in the affirmative: for Conjecture~4.1 we classify all proper endomorphism images of non-bipartite $G(n,k)$ via parity and Chinese remainder walk bounds and construct explicit modular retractions onto each, and for Conjecture~3.18 we unconditionally rule out the remaining open branch Lemma~3.17(e).
 \end{abstract}
 
 \maketitle
 
-\noindent\textbf{Setup.}
-For integers $0 < k < n/2$ and $d := \gcd(n,k)$, the generalized Petersen graph $G(n,k)$ has outer rim $V_O = \{u_i\}_{i \in \mathbb{Z}_n}$, inner rims $V_I = \{v_i\}_{i \in \mathbb{Z}_n}$, outer edges $u_i u_{i+1}$, inner edges $v_i v_{i+k}$, spokes $u_i v_i$, and mod-$d$ fibers $I_r = \{v_i : i \equiv r \pmod d\}$, $U_r = \{u_i : i \equiv r \pmod d\}$ (indices mod~$n$). All results below follow the notation of~\cite{GMK24} (in particular rotation $\alpha$, reflection $\beta$, Theorem~2.1, Corollary~2.9, Lemma~3.17, and Proposition~3.20).
+\section{Definitions and main results}
 
-\medskip
-\noindent\textbf{1. Conjecture 3.18 (ruling out Lemma~3.17(e)).}
-Suppose $G(n,k) \cong \mathrm{Cay}(M, \{g,h\})$ for a monoid $M$ with $d \ge 2$, $m := n/d \ge 3$, and left-translation action $\lambda_g = \alpha^{\mu k}$ ($\mu \in \{\pm 1\}$). Rotating puts $e = v_0$, $g = v_{\mu k}$ ($g^m = e$), and $h = u_0 \notin \{e, g^{\pm 1}\}$. Right multiplications $R_g(x) := xg$ ($R_g^m = \mathrm{id}$) and $R_h(x) := xh$ commute with every $\lambda_z$, hence with $\langle \alpha^k \rangle = \langle \alpha^d \rangle$.
-\begin{itemize}[leftmargin=1.3em,itemsep=4pt,topsep=3pt]
-\item \emph{Left ideal $Mh = V_O$:} By $\alpha^d$-equivariance and $m < n$, each $R_g$-orbit is a fixed point, a $2$-cycle, or an inner $m$-cycle $I_r$ rotated by $\alpha^{\pm k}$ ($R_g^2|_{V_O} = \mathrm{id}$). Degree~$3$ rules out $hg = h$ (else $\mathrm{Im}(R_h) \subseteq \mathrm{Fix}(R_g)$ forces $R_g|_{V_O} = \mathrm{id}$, contradicting Proposition~3.20). Reflecting by $\beta$ gives $hg = u_1$ and $hg^{\pm 2} = h$, so $R_g^2 = \mathrm{id}$ on $Mh$ and $\lambda_h \circ \alpha^{2k} = \lambda_h$. Every $I_r$ is $R_g$-rotated (else $R_h|_{I_r} = \alpha^{\pm k}$ yields an $\alpha^{2k}$-invariant $R_h$-cycle on which $\lambda_h$ is injective), forcing $R_h(v_i) = u_i$ and $Mh = V_O$.
-\item \emph{Alternating outer matchings:} With $R_g(v_i) = v_{i + \nu_i k}$ and $\sigma_i := \mu\nu_i \in \{\pm 1\}$ ($\sigma_0 = +1$), $v_i g = g^{\sigma_i} v_i$ gives $\lambda_{v_i}(u_j) = u_{i + \sigma_i j}$ along the $\le d$-step walk $(u_0,\dots,u_d)$. Commuting $\lambda_{v_i}$ with $R_g, R_h$ at $u_0$ yields $R_g(u_i) = u_{i + \sigma_i}$; then $R_g^2|_{V_O} = \mathrm{id}$ forces $\sigma_i = (-1)^i$, $R_g(u_i) = u_{i + (-1)^i}$, and $R_h(u_i) = u_{i - (-1)^i}$ ($h^2 = u_{-1}$). Thus $(R_h \circ R_g)(u_i) = u_{i + 2(-1)^i}$, giving $h(gh)^k = u_{2k} = \alpha^{2k}(h) = g^{2\mu}h$ and
+Following the notation of Garc\'ia-Marco and Knauer~\cite{GMK24}, for integers $n, k$ with $0 < k < n/2$, the \emph{generalized Petersen graph} $G(n,k)$ is the simple undirected cubic graph on $V = V_I \sqcup V_O$, where $V_I = \{v_0, \dots, v_{n-1}\}$ (inner vertices) and $V_O = \{u_0, \dots, u_{n-1}\}$ (outer vertices), with edge set $E(G(n,k)) = E_O(n,k) \sqcup E_I(n,k) \sqcup E_S(n,k)$ (all subscripts read modulo~$n$, i.e., in $\mathbb{Z}_n$):
 \[
-  \setlength{\fboxsep}{4.5pt}
-  \boxed{u_{-1 - 2k} = h^2(gh)^k = h(g^{2\mu}h) = (hg^{2\mu})h = h^2 = u_{-1},}
+E_O(n,k) = \{u_i u_{i+1} : i \in \mathbb{Z}_n\}, \qquad
+E_I(n,k) = \{v_i v_{i+k} : i \in \mathbb{Z}_n\}, \qquad
+E_S(n,k) = \{u_i v_i : i \in \mathbb{Z}_n\},
 \]
-contradicting $0 < 2k < n$.
+called the \emph{outer rim}, \emph{inner rims}, and \emph{spokes}, respectively. Set $d := \gcd(n,k) \ge 1$ and $g := n/d \ge 3$ (since $2k < n$ gives $2d < n$). Partition $V_I$ and $V_O$ modulo~$d$ into $I_r := \{v_i : i \equiv r \pmod d\}$ and $U_r := \{u_i : i \equiv r \pmod d\}$ ($r \in \mathbb{Z}_d$); then $G[I_0], \dots, G[I_{d-1}]$ are vertex-disjoint cycles of length~$g$. The rotation $\alpha$ and reflection $\beta$ defined by $\alpha(u_i) = u_{i+1}$, $\alpha(v_i) = v_{i+1}$ and $\beta(u_i) = u_{-i}$, $\beta(v_i) = v_{-i}$ belong to $\Aut(G(n,k))$. Observe that $G(n,k)$ is bipartite if and only if $n$ is even and $k$ is odd: when $n$ is even and $k$ is odd, $\chi(u_i) := i \bmod 2$ and $\chi(v_i) := (i+1) \bmod 2$ is a proper $2$-coloring; conversely, if $n$ is odd then $G[V_O]$ is an odd $n$-cycle, and if $n$ and $k$ are both even then $(u_0, u_1, \dots, u_k, v_k, v_0, u_0)$ is a closed walk of odd length $k + 3$.
+
+A \emph{homomorphism} $\varphi : G \to H$ between simple graphs is a map $V(G) \to V(H)$ such that $xy \in E(G) \implies \varphi(x)\varphi(y) \in E(H)$; an \emph{endomorphism} is a homomorphism $G \to G$, forming the monoid $\End(G)$. A subset $S \subseteq V(G)$ (or the induced subgraph $G[S]$) is a \emph{retract} of $G$ if there exists $\rho \in \End(G)$ (a \emph{retraction} onto $S$) such that $\rho(V(G)) = S$ and $\rho(x) = x$ for all $x \in S$.
+
+For a monoid $(M, \cdot, e)$ and a connection set $C \subseteq M$, the (right) Cayley digraph $\Cay(M,C)$ has vertex set $M$ and directed arcs $(x, xc)$ for $x \in M$ and $c \in C$; its \emph{underlying simple graph} $\uCay(M,C)$ has vertex set $M$ and undirected edges $\{x, y\}$ whenever $x \ne y$ and $xc = y$ or $yc = x$ for some $c \in C$. A simple graph $G$ is a \emph{monoid graph $\Cay(M,C)$} if $G \cong \uCay(M,C)$. For $z \in M$, write $\lambda_z(x) := zx$ and $R_z(x) := xz$.
+
+\begin{theorem}[Resolution of {\cite[Conjecture~4.1]{GMK24}}]\label{thm:conj41}
+Let $n, k$ be integers with $0 < k < n/2$ such that $(n,k)$ does not satisfy ($n$ even and $k$ odd), so $G(n,k)$ is non-bipartite. For every $\varphi \in \End(G(n,k))$, setting $S := \varphi(V(G(n,k)))$, the induced subgraph $G(n,k)[S]$ is a retract of $G(n,k)$ and $\varphi(E(G(n,k))) = E(G(n,k)[S])$. Moreover, if $S \subsetneq V(G(n,k))$ and $d = \gcd(n,k) \ge 2$, then $g = n/d$ is odd, a unique choice of $\tilde{k} \in \{k, n-k\}$ and $0 < a < g$ satisfies $a\tilde{k} \equiv d \pmod n$, $a \equiv d \pmod 2$, and $a \le d$, and up to rotation $S$ is one of:
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=*]
+\item a single inner $g$-cycle $I_0$;
+\item a sun vertex set $I_0 \cup A$ with $\emptyset \ne A \subseteq U_0$, which occurs only when $a \le d - 2$;
+\item a contiguous band $\bigcup_{m=0}^{t-1} (I_m \cup U_m)$ with $2 \le t \le d - 1$, which occurs only when $2t + a \le d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Elimination of {\cite[Lemma~3.17(e)]{GMK24}}]\label{thm:caseE}
+Let $n, k$ be integers with $0 < k < n/2$ and $\gcd(n,k) \ge 2$. There do not exist a monoid $(M, \cdot, e)$, a subset $C \subseteq M$ with $|C| = 2$, an element $g \in C$, an integer $c \equiv \pm k \pmod n$, and a graph isomorphism $\psi : G(n,k) \xrightarrow{\sim} \uCay(M,C)$ such that $g \cdot \psi(x) = \psi(\alpha^c(x))$ for all $x \in V(G(n,k))$.
+\end{theorem}
+
+\begin{corollary}[Resolution of {\cite[Conjecture~3.18]{GMK24}}]\label{cor:conj318}
+For integers $0 < k < n/2$, $G(n,k)$ is a monoid graph $\Cay(M,C)$ with $|C| = 2$ if and only if
+\textup{(a)} $(n,k) = (5,2)$,
+\textup{(b)} $(n,k) = (10,3)$,
+\textup{(c)} $k^2 \equiv 1 \pmod n$, or
+\textup{(d)} $k^2 \equiv \pm k \pmod n$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:conj318} from Theorem~\ref{thm:caseE} and {\cite{GMK24}}]
+For $(\Leftarrow)$, $|C| = 2$ monoid representations are constructed in~\cite[Proposition~3.6]{GMK24} for $(5,2)$, in~\cite[Proposition~3.8]{GMK24} for $(10,3)$, in~\cite[Corollary~3.15]{GMK24} (via the group Cayley graph characterization of Nedela and \v{S}koviera~\cite[Theorem~3]{NS95} and Lovre\v{c}i\v{c} Sara\v{z}in~\cite{LS97}) for $k^2 \equiv 1 \pmod n$, and in~\cite[Theorem~3.11]{GMK24} for $k^2 \equiv \pm k \pmod n$. For $(\Rightarrow)$, \cite[Lemma~3.17]{GMK24} (which uses the automorphism group classification of Frucht, Graver, and Watkins~\cite[Theorem~1]{FGW71}, \cite[Theorem~3]{NS95}, and finite automorphism checks on $G(10,2)$ and $G(10,3)$) proves that any monoid representation $G(n,k) \cong \uCay(M,C)$ with $|C| = 2$ either satisfies one of (a)--(d) or has $\gcd(n,k) \ge 2$ and, up to composing the isomorphism with an automorphism of $G(n,k)$, an element $g \in C$ acting on the left as $\alpha^{\pm k}$. Theorem~\ref{thm:caseE} rules out this remaining case unconditionally. (Because Theorem~\ref{thm:caseE} does not assume $\langle C \rangle = M$, it also replaces Case~2 of the proof of~\cite[Theorem~3.13, p.~352]{GMK24}, where $|V \setminus C'| = 2n - n/d$ was miscounted as $n - n/d$.)
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:conj41} (Conjecture~4.1)}
+
+Throughout this section, let $G := G(n,k)$ ($0 < k < n/2$, non-bipartite), $V := V(G)$, $d := \gcd(n,k) \ge 1$, $g := n/d \ge 3$, and $\varphi \in \End(G)$ with $S := \varphi(V)$. If $S = V$, then $\rho = \id_V$ is a retraction onto $S$; moreover, since $V$ is finite, $\varphi$ is bijective on $V$, so $\{x,y\} \mapsto \{\varphi(x),\varphi(y)\}$ is an injective self-map of the finite set $E(G)$ and hence $\varphi(E(G)) = E(G)$. Assume henceforth that $S \subsetneq V$.
+
+\subsection{Non-core reduction}
+
+Since $G$ is non-bipartite and loopless, $G$ contains closed walks of odd length $\ge 3$; let $g_0 \ge 3$ be the minimum odd length of a closed walk in $G$. Any closed walk $W = (w_0, w_1, \dots, w_{g_0} = w_0)$ of length $g_0$ has $w_0, \dots, w_{g_0-1}$ pairwise distinct: if $w_a = w_b$ for $0 \le a < b < g_0$, then $(w_a, \dots, w_b)$ of length $b - a$ and $(w_0, \dots, w_a, w_{b+1}, \dots, w_{g_0})$ of length $g_0 - (b - a)$ are shorter closed walks whose lengths sum to the odd integer $g_0$, so one has odd length $< g_0$, contradicting minimality of $g_0$. In particular, every closed walk of length $g_0$ is a simple $g_0$-cycle, and for every $\psi \in \End(G)$, $\psi(W)$ is also a closed walk of length $g_0$ and hence is injective on $\{w_0, \dots, w_{g_0-1}\}$.
+
+\begin{lemma}[Spoke-free minimum odd walks]\label{lem:nospoke}
+Since $G$ admits a non-surjective endomorphism, no closed walk of length $g_0$ in $G$ uses a spoke.
+\end{lemma}
+
+\begin{proof}
+Suppose a $g_0$-cycle $Q$ contains a spoke $u_{i_0} v_{i_0}$. Because $Q$ is $2$-regular and each vertex of $G$ lies on a unique spoke, the other edge of $Q$ at $u_{i_0}$ is an outer edge $u_{i_0} u_{i_0 + s_1}$ ($s_1 \in \{\pm 1\}$) and the other edge at $v_{i_0}$ is an inner edge $v_{i_0} v_{i_0 + s_2 k}$ ($s_2 \in \{\pm 1\}$). Applying $\alpha^j$ and $\alpha^j \circ \beta$ ($j \in \mathbb{Z}_n$) to $Q$ shows that for every $i \in \mathbb{Z}_n$ and $s \in \{\pm 1\}$, both $(u_{i+s}, u_i, v_i)$ and $(u_i, v_i, v_{i+sk})$ appear as consecutive triples on a $g_0$-cycle. Since $g_0 \ge 3$, injectivity of any $\psi \in \End(G)$ on every $g_0$-cycle yields
+\begin{equation}\label{eq:sep}
+\psi(v_i) \ne \psi(u_{i+s}) \qquad \text{and} \qquad \psi(u_i) \ne \psi(v_{i+sk}) \qquad (\psi \in \End(G),\ i \in \mathbb{Z}_n,\ s \in \{\pm 1\}).
+\end{equation}
+
+Choose $\varphi_0 \in \End(G)$ minimizing $|X|$ among endomorphisms with $X := \varphi_0(V) \subsetneq V$. For every $\psi \in \End(G)$ with $\psi(X) \subseteq X$, minimality of $|X|$ forces $|(\psi \circ \varphi_0)(V)| = |\psi(X)| = |X|$, so $\psi|_X \in \Sym(X)$. Taking $\psi = \varphi_0$ and letting $m \ge 1$ be the order of $\varphi_0|_X$ in the finite group $\Sym(X)$, the iterate $\rho := \varphi_0^m \in \End(G)$ satisfies $\rho(V) = X$ and $\rho|_X = \id_X$. Because $G$ is connected and $\rho(E(G)) \subseteq E(G[X])$, $G[X]$ is connected. Moreover, for any $y \in X$ and $j \in \mathbb{Z}_n$ with $\alpha^j(y) \in X$, the endomorphism $\tau := \rho \circ \alpha^j$ maps $X$ into $X$, so $\tau|_X \in \Sym(X)$ preserves $E(G[X])$ on the finite graph $G[X]$ and thus $\tau|_X \in \Aut(G[X])$ with $\tau(y) = \rho(\alpha^j(y)) = \alpha^j(y)$. Consequently all vertices in $X \cap V_O$ have a common degree $d_O$ in $G[X]$, and all vertices in $X \cap V_I$ have a common degree $d_I$ in $G[X]$.
+
+Fix $y \in X$, with spoke neighbor $y^*$ and rim neighbors $r_1, r_2$ in $G$. Since $\rho(y) = y$, we have $\rho(N_G(y)) \subseteq N_G(y) \cap X \subseteq \{y^*, r_1, r_2\}$. For each $r \in \{r_1, r_2\}$, either $r \notin X$ (so $\rho(y^*) \in X$ gives $\rho(y^*) \ne r$) or $r \in X$ (so $\rho(r) = r$ and~\eqref{eq:sep} at $\psi = \rho$ gives $\rho(y^*) \ne r$); hence $\rho(y^*) = y^* \in X$. Applying~\eqref{eq:sep} again with $\rho(y^*) = y^*$ gives $\rho(r_1), \rho(r_2) \ne y^*$, so $\rho(\{r_1, r_2\}) \subseteq \{r_1, r_2\} \cap X$; hence $\{r_1, r_2\} \cap X \ne \emptyset$ and $\deg_{G[X]}(y) \ge 2$. Thus $d_O, d_I \in \{2, 3\}$ and $X = \{u_i, v_i : i \in J\}$ for a nonempty proper subset $J \subsetneq \mathbb{Z}_n$.
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Case $d_O = 3$.} Every $i \in J$ has $u_{i-1}, u_{i+1} \in X$, so $i \pm 1 \in J$. Since $J \ne \emptyset$, step-by-step induction around $\mathbb{Z}_n$ gives $J = \mathbb{Z}_n$ and $X = V$, a contradiction.
+
+\item \emph{Case $d_O = d_I = 2$.} The finite connected $2$-regular simple graph $G[X]$ is a cycle $C_L$ of length $L \ge 3$; since $\rho(Q)$ is a closed walk of odd length $g_0$ in $G[X]$, $L$ is odd. Consider the closed $8$-walk in $G$
+\[
+C_8 = (u_0, u_1, v_1, v_{k+1}, u_{k+1}, u_k, v_k, v_0, u_0).
+\]
+Every $2$-step subwalk of $C_8$ (read cyclically modulo~$8$) consists of one spoke and one rim edge, so by~\eqref{eq:sep} with $\psi = \rho$, no $2$-step subwalk of $\rho(C_8)$ backtracks in $C_L$. Identifying $V(C_L)$ cyclically with $\mathbb{Z}_L$ so adjacent vertices differ by $\pm 1 \pmod L$, non-backtracking means consecutive step signs in $\{+1, -1\}$ cannot cancel, so all $8$ steps of $\rho(C_8)$ have the same sign $\epsilon \in \{\pm 1\}$. Closing after $8$ steps gives $8\epsilon \equiv 0 \pmod L$, i.e.\ $L \mid 8$, contradicting that $L \ge 3$ is odd.
+
+\item \emph{Case $d_O = 2$, $d_I = 3$.} Since $d_I = 3$, $J$ is closed under $\pm k \pmod n$; as $\langle k \rangle = d\mathbb{Z}_n$, $J$ is a union of mod-$d$ residue classes. Since $d_O = 2$, each $i \in J$ has $|J \cap \{i-1, i+1\}| = 1$. For $d = 1$ there is no nonempty proper union of mod-$d$ classes, and for $d = 2$ the only proper nonempty union is a single mod-$2$ class, which has $J \cap \{i-1, i+1\} = \emptyset$. Thus $d \ge 3$. Pick $r \in \mathbb{Z}_d$ with $r + d\mathbb{Z}_n \subseteq J$; by $|J \cap \{r-1, r+1\}| = 1$, either $r + 1 \in J \bmod d$ or $r - 1 \in J \bmod d$, so replacing $r$ by $r - 1$ in the latter case gives $r, r + 1 \in J \bmod d$, and $|J \cap \{i-1, i+1\}| = 1$ at $i = r$ and $i = r + 1$ then forces $r - 1, r + 2 \notin J \bmod d$. Hence $\{u_i, v_i : i \bmod d \in \{r, r+1\}\}$ is a union of connected components of $G[X]$; by connectivity of $G[X]$, $J = \{i \in \mathbb{Z}_n : i \bmod d \in \{r, r+1\}\}$, of size $|X| = 4g$.
+
+Because $\gcd(k/d, g) = 1$ and $gk = n(k/d) \equiv 0 \pmod n$, every vertex of $X$ is uniquely of the form $v_{r+\lambda k}$, $u_{r+\lambda k}$, $u_{r+1+\lambda k}$, or $v_{r+1+\lambda k}$ with $\lambda \in \mathbb{Z}_g$. Define $\eta : X \to I_r$ by
+\[
+\eta(v_{r+\lambda k}) = v_{r+\lambda k},\quad
+\eta(u_{r+\lambda k}) = v_{r+(\lambda+1)k},\quad
+\eta(u_{r+1+\lambda k}) = v_{r+(\lambda+2)k},\quad
+\eta(v_{r+1+\lambda k}) = v_{r+(\lambda+3)k}.
+\]
+Since $d \ge 3$, the outer edges of $G[X]$ are precisely $\{u_{r+\lambda k},\allowbreak u_{r+1+\lambda k}\}$ ($\lambda \in \mathbb{Z}_g$), which $\eta$ maps to $\{v_{r+(\lambda+1)k},\allowbreak v_{r+(\lambda+2)k}\} \in E_I(n,k)$; $\eta$ maps the spokes at $r + \lambda k$ and $r + 1 + \lambda k$ to $\{v_{r+\lambda k},\allowbreak v_{r+(\lambda+1)k}\}$ and $\{v_{r+(\lambda+2)k},\allowbreak v_{r+(\lambda+3)k}\}$ in $E_I(n,k)$, and maps the inner edges $\{v_{r+\lambda k},\allowbreak v_{r+(\lambda+1)k}\}$ and $\{v_{r+1+\lambda k},\allowbreak v_{r+1+(\lambda+1)k}\}$ to $\{v_{r+\lambda k},\allowbreak v_{r+(\lambda+1)k}\}$ and $\{v_{r+(\lambda+3)k},\allowbreak v_{r+(\lambda+4)k}\}$ in $E_I(n,k)$. Thus $\eta$ is a homomorphism $G[X] \to G$, so $\eta \circ \rho \in \End(G)$ has image $I_r$ of size $g < 4g = |X|$, contradicting minimality of $|X|$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}[Arithmetic normal form]\label{lem:arith}
+Because no closed walk of length $g_0$ uses a spoke:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $g = n/d \ge 3$ is odd, $g_0 = g$, and the simple $g$-cycles of $G$ are precisely $G[I_0], \dots, G[I_{d-1}]$ together with $G[V_O]$ when $d = 1$.
+\item If $d = 1$, then $k = 1$. If $d \ge 2$, the unique integer $0 < a_0 < g$ with $a_0 k \equiv d \pmod n$ satisfies either \textup{($a_0 + d$ even and $a_0 \le d$)} or \textup{($a_0 + d$ odd and $a_0 + d \ge g$)}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Every spoke-free walk in $G$ lies entirely in $G[V_O] \cong C_n$ or in some $G[I_r] \cong C_g$. If $g$ were even, then $n = dg$ would also be even, making $G[V_O]$ and every $G[I_r]$ bipartite and contradicting the existence of a spoke-free closed walk of odd length $g_0$. Hence $g$ is odd, $G[I_0] \cong C_g$ gives $g_0 \le g$, and any spoke-free odd closed walk has length $\ge n \ge g$ in $G[V_O]$ or $\ge g$ in $G[I_r]$, yielding $g_0 = g$. Every closed walk of length $g_0 = g$ is spoke-free and simple, hence is one of $G[I_0], \dots, G[I_{d-1}]$, or $G[V_O]$ when $n = g$ ($d = 1$).
+
+(2) Since $\gcd(k/d, g) = 1$ and $d \not\equiv 0 \pmod n$, there is a unique $0 < a_0 < g$ with $a_0(k/d) \equiv 1 \pmod g$, i.e., $a_0 k \equiv d \pmod n$. Consider the spoke-using closed walks
+\begin{align*}
+W_1 &= (v_0, v_k, \dots, v_{a_0 k} = v_d, u_d, u_{d-1}, \dots, u_0, v_0) && \text{of length } a_0 + d + 2,\\
+W_2 &= (v_d = v_{a_0 k}, v_{(a_0+1)k}, \dots, v_{gk} = v_0, u_0, u_1, \dots, u_d, v_d) && \text{of length } (g - a_0) + d + 2.
+\end{align*}
+If $a_0 + d$ is odd, $W_1$ has odd length and uses spokes, so Lemma~\ref{lem:nospoke} forces $a_0 + d + 2 \ge g_0 + 2 = g + 2$, giving $a_0 + d \ge g$. If $a_0 + d$ is even, then $(g - a_0) + d$ is odd (as $g$ is odd), so $W_2$ has odd length $(g - a_0) + d + 2 \ge g + 2$, giving $a_0 \le d$. When $d = 1$ ($g = n$ odd), the first branch gives $a_0 = n - 1$, forcing $(n-1)k \equiv 1 \pmod n$, i.e.\ $k = n - 1 > n/2$ (impossible), whereas the second gives $a_0 = 1$ and $k = 1$.
+\end{proof}
+
+\subsection{Odd prisms ($d = 1$) and parameter normalization ($d \ge 2$)}
+
+Suppose $d = 1$, so $k = 1$ and $n = g \ge 3$ is odd by Lemma~\ref{lem:arith}. Both $G[V_O]$ and $G[V_I]$ are $n$-cycles, so $\varphi(G[V_O])$ and $\varphi(G[V_I])$ are closed walks of length $n = g_0$, hence by Lemma~\ref{lem:arith}(1) each is the full $n$-cycle $G[V_O]$ or $G[V_I]$. Since $S \subsetneq V$, either $\varphi(V_O) = \varphi(V_I) = V_O$ (so $S = V_O$ and $\varphi(E(G)) = E_O(n,1) = E(G[V_O])$) or $\varphi(V_O) = \varphi(V_I) = V_I$ (so $S = V_I$ and $\varphi(E(G)) = E_I(n,1) = E(G[V_I])$). For $S = V_O$, define $\rho_O(u_i) := u_i$ and $\rho_O(v_i) := u_{i+1}$; then $\rho_O(V) = V_O$, $\rho_O|_{V_O} = \id_{V_O}$, and $\rho_O$ maps $u_i u_{i+1} \mapsto u_i u_{i+1}$, $v_i v_{i+1} \mapsto u_{i+1} u_{i+2}$, and $u_i v_i \mapsto u_i u_{i+1}$ in $E_O(n,1)$. For $S = V_I$, define $\rho_I(v_i) := v_i$ and $\rho_I(u_i) := v_{i+1}$; then $\rho_I(V) = V_I$, $\rho_I|_{V_I} = \id_{V_I}$, and $\rho_I$ maps $v_i v_{i+1} \mapsto v_i v_{i+1}$, $u_i u_{i+1} \mapsto v_{i+1} v_{i+2}$, and $u_i v_i \mapsto v_{i+1} v_i$ in $E_I(n,1)$. Thus Theorem~\ref{thm:conj41} holds when $d = 1$.
+
+Assume henceforth that $d \ge 2$. Notice that $\{v_i v_{i + (n-k)} : i \in \mathbb{Z}_n\} = \{v_{j+k} v_j : j \in \mathbb{Z}_n\} = E_I(n,k)$, so the graph definition $G(n, \tilde{k})$ with non-standard step $0 < \tilde{k} < n$ yields the identical simple graph $G$ for both $\tilde{k} = k$ and $\tilde{k} = n - k$. Set $(\tilde{k}, a) := (k, a_0)$ if $a_0 + d$ is even, and $(\tilde{k}, a) := (n - k, g - a_0)$ if $a_0 + d$ is odd. In the latter case, $\gcd(n, \tilde{k}) = d$, $0 < a < g$, $a + d = g - a_0 + d$ is even (since $g$ and $a_0 + d$ are odd), $a \le d$ (since $a_0 + d \ge g$ by Lemma~\ref{lem:arith}(2)), and $a\tilde{k} = (g - a_0)(n - k) = gn - n(k/d) - a_0 n + a_0 k \equiv a_0 k \equiv d \pmod n$ (as $gk = n(k/d)$). Thus in both cases $G = G(n,\tilde{k})$ with $\gcd(n,\tilde{k}) = d$, $0 < a < g$, $a\tilde{k} \equiv d \pmod n$, $a \equiv d \pmod 2$, and $1 \le a \le d$ (uniquely among $\tilde{k} \in \{k, n-k\}$ since $(g - a_0) + d \not\equiv a_0 + d \pmod 2$).
+
+\subsection{Image classification and parity-CRT bounds ($d \ge 2$)}
+
+\begin{lemma}[Inner cycles, outer transitions, and image structure]\label{lem:sigma}
+Assume $d \ge 2$ and $S = \varphi(V) \subsetneq V$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item There exist a map $\sigma : \mathbb{Z}_d \to \mathbb{Z}_d$, signs $\varepsilon_r \in \{\pm 1\}$, and constants $c'_r \in \mathbb{Z}_n$ ($r \in \mathbb{Z}_d$) such that for every $i \in \mathbb{Z}_n$ with $i \equiv r \pmod d$, $\varphi(v_i) = v_{\varepsilon_r i + c'_r} \in I_{\sigma(r)}$ and $\varphi|_{I_r}$ is an isomorphism $G[I_r] \xrightarrow{\sim} G[I_{\sigma(r)}]$. Moreover, either $\varphi(u_i) = u_{\varepsilon_r i + c'_r} \in U_{\sigma(r)}$ or $\varphi(u_i) = v_{\varepsilon_r i + c'_r \pm \tilde{k}} \in I_{\sigma(r)}$. Setting $R := \sigma(\mathbb{Z}_d)$ and $t := |R|$, we have $1 \le t \le d - 1$, $S \cap V_I = \bigcup_{s \in R} I_s$, and $S \cap V_O \subseteq \bigcup_{s \in R} U_s$.
+\item For every $r \in \mathbb{Z}_d$, $(\sigma(r+1) - \sigma(r)) \bmod d \in \{-1, 0, +1\}$. Whenever $\sigma(r+1) \ne \sigma(r)$, for every $i \equiv r \pmod d$ the edge $\varphi(u_i)\varphi(u_{i+1})$ lies in $E_O(n,k)$, forcing $\varphi(u_i) = u_{\varepsilon_r i + c'_r} \in U_{\sigma(r)}$ and $\varphi(u_{i+1}) = u_{\varepsilon_{r+1}(i+1) + c'_{r+1}} \in U_{\sigma(r+1)}$, and hence $U_{\sigma(r)} \cup U_{\sigma(r+1)} \subseteq S$.
+\item If $t = 1$, say $R = \{s_0\}$, then $S = I_{s_0} \cup A$ for a subset $A \subseteq U_{s_0}$. If $2 \le t \le d - 1$, then $d \ge 3$, $R = \{s_0, s_0 + 1, \dots, s_0 + t - 1\} \pmod d$ for some $s_0 \in \mathbb{Z}_d$, and $S = \bigcup_{m=0}^{t-1} (I_{s_0+m} \cup U_{s_0+m})$. In both cases, $\varphi(E(G)) = E(G[S])$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $d \ge 2$, $n = dg > g$, so by Lemma~\ref{lem:arith}(1) the only simple $g$-cycles of $G$ are $G[I_0], \dots, G[I_{d-1}]$. Fix $r \in \mathbb{Z}_d$; as $\gcd(\tilde{k}/d, g) = 1$, every $i \equiv r \pmod d$ has the unique form $i \equiv r + \lambda \tilde{k} \pmod n$ ($\lambda \in \mathbb{Z}_g$). The $g$-cycle $(v_{r+\lambda\tilde{k}})_{\lambda \in \mathbb{Z}_g}$ maps to a simple $g$-cycle $G[I_{\sigma(r)}]$, say $\varphi(v_{r+\lambda\tilde{k}}) = v_{\sigma(r) + f(\lambda)\tilde{k}}$ for a bijection $f : \mathbb{Z}_g \to \mathbb{Z}_g$ with $f(\lambda+1) - f(\lambda) \in \{\pm 1\}$ in $\mathbb{Z}_g$. Since $g \ge 3$ is odd, $+1 \not\equiv -1 \pmod g$, and if $f(\lambda+1) - f(\lambda) = -(f(\lambda) - f(\lambda-1))$ then $f(\lambda+1) = f(\lambda-1)$ with $\lambda + 1 \not\equiv \lambda - 1 \pmod g$, contradicting injectivity of $f$. Hence $f(\lambda) = f(0) + \varepsilon_r \lambda$ for a constant $\varepsilon_r \in \{\pm 1\}$; setting $c'_r := \sigma(r) + f(0)\tilde{k} - \varepsilon_r r \in \mathbb{Z}_n$ gives $\varepsilon_r(r + \lambda\tilde{k}) + c'_r \equiv \sigma(r) + (f(0) + \varepsilon_r\lambda)\tilde{k} \pmod n$, i.e., $\varphi(v_i) = v_{\varepsilon_r i + c'_r}$. Since $u_i \sim v_i$, $\varphi(u_i) \in N_G(v_{\varepsilon_r i + c'_r}) = \{u_{\varepsilon_r i + c'_r},\, v_{\varepsilon_r i + c'_r \pm \tilde{k}}\} \subseteq U_{\sigma(r)} \cup I_{\sigma(r)}$. Thus $S \cap V_I = \bigcup_{s \in R} I_s$ and $S \cap V_O \subseteq \bigcup_{s \in R} U_s$.
+
+(2) For $i \equiv r \pmod d$, $\varphi(u_i) \in I_{\sigma(r)} \cup U_{\sigma(r)}$ and $\varphi(u_{i+1}) \in I_{\sigma(r+1)} \cup U_{\sigma(r+1)}$ are adjacent in $G$. Spokes and inner edges preserve the index modulo~$d$ (since $d \mid \tilde{k}$), whereas outer edges have both endpoints in $V_O$ and change the index modulo~$d$ by $\pm 1$. Hence $(\sigma(r+1) - \sigma(r)) \bmod d \in \{-1, 0, +1\}$, and if $\sigma(r+1) \ne \sigma(r)$ then $\varphi(u_i)\varphi(u_{i+1}) \in E_O(n,k)$, forcing $\varphi(u_i) = u_{\varepsilon_r i + c'_r}$ and $\varphi(u_{i+1}) = u_{\varepsilon_{r+1}(i+1)+c'_{r+1}}$ by~(1). As $i$ ranges over $r + d\mathbb{Z}_n$, $v_{\varepsilon_r i + c'_r}$ covers $I_{\sigma(r)}$, so $u_{\varepsilon_r i + c'_r}$ covers $U_{\sigma(r)}$ (and $\varphi(u_{i+1})$ covers $U_{\sigma(r+1)}$). In particular, if $t = d$, then $\sigma$ is a bijection of $\mathbb{Z}_d$ so $\sigma(r+1) \ne \sigma(r)$ for all $r \in \mathbb{Z}_d$, giving $V_O \subseteq S$ and $S = V$, contradicting $S \subsetneq V$. Thus $1 \le t \le d - 1$.
+
+(3) If $t = 1$ with $R = \{s_0\}$, then $S = I_{s_0} \cup A$ where $A := S \cap V_O \subseteq U_{s_0}$. Since $d \ge 2$, $U_{s_0}$ is independent in $G$, so $E(G[S]) = E(G[I_{s_0}]) \cup \{u_j v_j : u_j \in A\}$. Here $\varphi(E(G[I_0])) = E(G[I_{s_0}])$ by~(1), and any $u_j \in A$ has preimage $u_i \in V_O$ (as $\varphi(V_I) \subseteq V_I$), so $\varphi(v_i) = v_j$ by~(1) and $\varphi(u_i v_i) = u_j v_j$; thus $\varphi(E(G)) = E(G[S])$.
+
+Now assume $2 \le t \le d - 1$ (so $d \ge 3$). Choose $u \in \mathbb{Z}_d \setminus R$ and let $m_1 \ge 1$ be minimal with $s_0 := u + m_1 \in R$; then $s_0 - 1 \notin R$. For $x \in \mathbb{Z}_d$, let $\mathrm{pos}(x) \in \{0, \dots, d-1\}$ be the representative of $x - s_0 \pmod d$. Since $s_0 - 1 \notin R$, $\mathrm{pos}(\sigma(r)) \le d - 2$ for all $r \in \mathbb{Z}_d$; combined with $(\sigma(r+1) - \sigma(r)) \bmod d \in \{-1, 0, +1\}$, no wrap between $d - 1$ and $0$ occurs, so $|\mathrm{pos}(\sigma(r+1)) - \mathrm{pos}(\sigma(r))| \le 1$ in $\mathbb{Z}$. Pick $r_0 \in \mathbb{Z}_d$ with $\sigma(r_0) = s_0$, and set $b_q := \mathrm{pos}(\sigma(r_0 + q))$ for $q \ge 0$, so $b_0 = 0$ and $|b_{q+1} - b_q| \le 1$. If some $s = \sigma(r_1) \in R$ had $\mathrm{pos}(s) = y \ge t$, then on $0 \le q \le (r_1 - r_0) \bmod d$ we have $b_{\mathrm{end}} = y \ge t$ and $b_{q+1} \le b_q + 1$, so for each $m \in \{0, \dots, t\}$ the least $q$ with $b_q \ge m$ satisfies $b_q = m$; this gives $t + 1$ elements in $\mathrm{pos}(R)$, contradicting $|\mathrm{pos}(R)| = |R| = t$. Thus $\mathrm{pos}(R) \subseteq \{0, \dots, t-1\}$, whence $\mathrm{pos}(R) = \{0, \dots, t-1\}$ and $R = \{s_0, \dots, s_0 + t - 1\}$. For each $s \in R$, $\emptyset \ne \sigma^{-1}(s) \subsetneq \mathbb{Z}_d$ (as $t \ge 2$), so some $r \in \sigma^{-1}(s)$ has $\sigma(r+1) \ne s$ (else induction gives $\sigma^{-1}(s) = \mathbb{Z}_d$); by~(2), $U_s \subseteq S$ and every spoke of $I_s \cup U_s$ lies in $\varphi(E_S(n,k))$. Thus $S = \bigcup_{m=0}^{t-1}(I_{s_0+m} \cup U_{s_0+m})$. Finally, for each $0 \le m \le t - 2$, picking $r_1$ with $\mathrm{pos}(\sigma(r_1)) = t - 1$ and taking the least $q \ge 0$ with $b_{q+1} \ge m + 1$ gives $r := r_0 + q$ satisfying $\sigma(r) = s_0 + m$ and $\sigma(r+1) = s_0 + m + 1$ (since $b_q \le m < m + 1 \le b_{q+1} \le b_q + 1$). By~(2), for $i \equiv r \pmod d$, $\varphi(u_i) = u_j \in U_{s_0+m}$ and $\varphi(u_{i+1}) = u_{j'} \in U_{s_0+m+1}$ form an outer edge; since $d \ge 3$, $j - 1 \not\equiv s_0 + m + 1 \pmod d$, forcing $j' = j + 1$. Varying $i \equiv r \pmod d$ covers all outer edges between $U_{s_0+m}$ and $U_{s_0+m+1}$; since $(s_0 + t - 1) + 1 \notin R$, no other outer edges lie in $G[S]$, so $\varphi(E(G)) = E(G[S])$.
+\end{proof}
+
+Conjugating $\varphi$ by $\alpha^{-s_0} \in \Aut(G)$ replaces $S$ by $\alpha^{-s_0}(S)$ (preserving retractness), so assume henceforth that $s_0 = 0$ and $R = \{0, \dots, t - 1\}$ ($1 \le t \le d - 1$). Put $H_t := G[\bigcup_{m=0}^{t-1}(I_m \cup U_m)]$. Because $\gcd(\tilde{k}/d, g) = 1$, every index $j \in \mathbb{Z}_n$ with $j \bmod d = m \in \{0, \dots, t-1\}$ is uniquely $j \equiv \lambda\tilde{k} + m \pmod n$ with $\lambda \in \mathbb{Z}_g$. Write $(\lambda, m, O) := u_{\lambda\tilde{k}+m}$ and $(\lambda, m, I) := v_{\lambda\tilde{k}+m}$. Because $1 \le t \le d - 1$, $(t - 1 + 1) \bmod d = t \notin \{0, \dots, t-1\}$, so the edges of $H_t$ are strictly:
+\begin{itemize}[leftmargin=1.5em]
+\item spokes $(\lambda, m, O) \sim (\lambda, m, I)$ ($\Delta\lambda = 0$, $\Delta m = 0$);
+\item inner edges $(\lambda, m, I) \sim (\lambda \pm 1, m, I)$ ($\Delta\lambda = \pm 1$ in $\mathbb{Z}_g$, $\Delta m = 0$, both endpoints on $I$);
+\item outer edges $(\lambda, m, O) \sim (\lambda, m + 1, O)$ for $0 \le m \le t - 2$ ($\Delta\lambda = 0$, $\Delta m = \pm 1$ in $\mathbb{Z}$, both endpoints on $O$).
 \end{itemize}
 
-\medskip
-\noindent\textbf{2. Conjecture 4.1 (non-bipartite endomorphism images are retracts).}
-Let $\varphi \in \mathrm{End}(G(n,k))$ have proper image $S := \varphi(V) \subsetneq V$ with $G(n,k)$ non-bipartite. By Theorem~2.1 and Corollary~2.9, either $k = 1$ ($n$ odd, $S \in \{V_O, V_I\}$ retracting via $v_i \mapsto u_{i+1}$ or $u_i \mapsto v_{i+1}$), or $d \ge 2$ with odd girth $g := n/d$ and spoke-free $g$-cycles; choosing $\tilde{k} \in \{k, n-k\}$ gives $a\tilde{k} \equiv d \pmod n$, $0 < a < g$, $a \equiv d \pmod 2$, $a \le d$.
-\begin{itemize}[leftmargin=1.3em,itemsep=4pt,topsep=3pt]
-\item \emph{Image families and parity-CRT bound:} Each $I_r$ maps onto some $I_{\sigma(r)}$ and $U_r$ into $I_{\sigma(r)} \cup U_{\sigma(r)}$, with $(\sigma(r+1) - \sigma(r)) \bmod d \in \{0, \pm 1\}$ and $U_{\sigma(r)} \cup U_{\sigma(r+1)} \subseteq S$ when $\sigma(r+1) \ne \sigma(r)$. Hence $t := |\sigma(\mathbb{Z}_d)| < d$, and up to rotation $S$ is $I_0$ (retracting by~(4)), a sun $I_0 \cup A$ ($\emptyset \ne A \subseteq U_0$, $t = 1$), or a band $\bigcup_{m=0}^{t-1}(I_m \cup U_m)$ ($2 \le t < d$). Any $(M \ge 1)$-step walk in $I_s \cup U_s$ between $U_s$-vertices uses $\ge 2$ spokes (even count), so its inner shift $\Delta \in \mathbb{Z}$ satisfies $M \ge 2 + |\Delta|$ and $\Delta \equiv M \pmod 2$. Cutting $d$-blocks at a $\sigma$-transition (for $t \ge 2$) and summing $\Delta \bmod 2g$ ($\gcd(g,2)=1$) yields $2t + a \le d$; for a sun $t = 1$ with $|A| < g$, spoke adjacency $\varphi(u_{i_0 + jd}) \sim \varphi(v_{i_0 + jd})$ between consecutive $U_0$-hits inductively rules out $a = d$, giving $a \le d - 2$.
-\item \emph{Unified retraction ($2t + a \le d$):} For $i = qd + r$ ($0 \le r < d$) and $\delta := (r - 2t + 1 - a) \bmod 2$ ($\delta = 0$ at $r = d - 1$ since $d - a$ is even), setting $\rho(u_{qd}) := v_{qd+\tilde{k}}$ when $t = 1$ and $u_{qd} \notin A$,
+\begin{lemma}[Walk bound in $I_s \cup U_s$]\label{lem:walkbound}
+Let $(w_0, w_1, \dots, w_M)$ ($M \ge 1$) be a walk in $G[I_s \cup U_s]$ ($0 \le s \le t - 1$) with $w_0 = (\lambda_0, s, O)$ and $w_M = (\lambda_1, s, O)$. Then there exists $\Delta \in \mathbb{Z}$ such that $\lambda_1 - \lambda_0 \equiv \Delta \pmod g$, $\Delta \equiv M \pmod 2$, and $M \ge 2 + |\Delta|$.
+\end{lemma}
+
+\begin{proof}
+No outer edges lie in $G[I_s \cup U_s]$, so each step $w_q \to w_{q+1}$ is either a spoke ($\Delta\lambda = 0$, toggling $\{O, I\}$) or an inner step on $I_s$ ($\Delta\lambda = \delta_q \in \{+1, -1\}$ in $\mathbb{Z}_g$, keeping layer $I$). Since $w_0$ has layer $O$, step $w_0 \to w_1$ is a spoke so $w_1$ has layer $I$; hence $M \ge 2$ and step $w_{M-1} \to w_M$ is also a spoke. Because spokes toggle $\{O, I\}$ and $w_0, w_M$ both have layer $O$, the number $L_{\mathrm{sp}}$ of spoke steps is even with $L_{\mathrm{sp}} \ge 2$. Let $\Delta \in \mathbb{Z}$ be the sum of the $M - L_{\mathrm{sp}}$ inner step signs $\delta_q \in \{\pm 1\}$. Then $\lambda_1 - \lambda_0 \equiv \Delta \pmod g$, $|\Delta| \le M - L_{\mathrm{sp}} \le M - 2$, and $\Delta \equiv M - L_{\mathrm{sp}} \equiv M \pmod 2$.
+\end{proof}
+
+\begin{lemma}[Band bound]\label{lem:bandbound}
+If $2 \le t \le d - 1$, then $2t + a \le d$.
+\end{lemma}
+
+\begin{proof}
+View $\sigma : \mathbb{Z}_d \to \{0, \dots, t - 1\} \subset \mathbb{Z}$. Since $t \le d - 1$ and $d \ge 3$, Lemma~\ref{lem:sigma}(2) gives $\sigma(r+1) - \sigma(r) \in \{-1, 0, +1\}$ in $\mathbb{Z}$ for all $r \in \mathbb{Z}_d$. Set $E_{\mathrm{act}} := \{r \in \mathbb{Z}_d : \sigma(r+1) \ne \sigma(r)\}$. For each $r$, $|\sigma(r+1) - \sigma(r)| = \mathbf{1}_{r \in E_{\mathrm{act}}} \equiv \sigma(r+1) - \sigma(r) \pmod 2$. Summing over $\mathbb{Z}_d$ gives $|E_{\mathrm{act}}| \equiv \sum_{r \in \mathbb{Z}_d}(\sigma(r+1) - \sigma(r)) = 0 \pmod 2$, so $|E_{\mathrm{act}}|$ is even. Choosing $r_{\min}, r_{\max} \in \mathbb{Z}_d$ with $\sigma(r_{\min}) = 0$ and $\sigma(r_{\max}) = t - 1$, the two directed arcs of $\mathbb{Z}_d$ between $r_{\min}$ and $r_{\max}$ each satisfy $\sum |\sigma(r+1) - \sigma(r)| \ge |\sigma(r_{\max}) - \sigma(r_{\min})| = t - 1$ by the triangle inequality, so $|E_{\mathrm{act}}| \ge 2(t - 1) \ge 2$.
+
+Pick $r_0 \in \mathbb{Z}_d$ with $r_0 - 1 \in E_{\mathrm{act}}$, fix $i_0 \equiv r_0 \pmod d$, and set $w_q := \varphi(u_{i_0 + q})$ for $0 \le q \le d$. Since $(i_0 - 1) \bmod d = (i_0 + d - 1) \bmod d = r_0 - 1 \in E_{\mathrm{act}}$, Lemma~\ref{lem:sigma}(2) gives $w_0 = (\Lambda_0, \sigma(r_0), O)$ and $w_d = (\Lambda_d, \sigma(r_0), O)$ where $\varphi(v_{i_0}) = (\Lambda_0, \sigma(r_0), I)$ and $\varphi(v_{i_0+d}) = (\Lambda_d, \sigma(r_0), I)$. By Lemma~\ref{lem:sigma}(1), $\varphi(v_{i_0+d}) = v_{\varepsilon_{r_0}(i_0+d)+c'_{r_0}}$; since $d \equiv a\tilde{k} \pmod n$, we have $\Lambda_d - \Lambda_0 \equiv \varepsilon_{r_0} a \not\equiv 0 \pmod g$ (as $0 < a < g$). Every active step $q \in \{0, \dots, d-1\}$ (meaning $(r_0 + q) \bmod d \in E_{\mathrm{act}}$) maps $u_{i_0+q} u_{i_0+q+1}$ to an outer edge of $H_t$ by Lemma~\ref{lem:sigma}(2), so both $w_q, w_{q+1}$ have layer $O$ and $\lambda(w_{q+1}) = \lambda(w_q)$. If all $d$ steps were active, $\Lambda_d = \Lambda_0$, a contradiction. Thus the $d - |E_{\mathrm{act}}| \ge 1$ inactive steps partition into $p \ge 1$ maximal contiguous integer intervals $\{a_j, \dots, b_j - 1\}$ ($0 \le a_1 < b_1 < \dots < a_p < b_p \le d$) of lengths $M_j := b_j - a_j \ge 1$ with $\sum_{j=1}^p M_j = d - |E_{\mathrm{act}}|$.
+
+On each interval $[a_j, b_j]$, $\sigma(r_0 + q)$ is a constant $s_j$, and both $w_{a_j}, w_{b_j}$ have layer $O$ (either $a_j = 0$ where $w_0$ has layer $O$, or $a_j > 0$ so step $a_j - 1$ is active; and either $b_j = d$ where $w_d$ has layer $O$, or $b_j < d$ so step $b_j$ is active). Applying Lemma~\ref{lem:walkbound} to $(w_{a_j}, \dots, w_{b_j})$ gives $\Delta_j \in \mathbb{Z}$ with $\lambda(w_{b_j}) - \lambda(w_{a_j}) \equiv \Delta_j \pmod g$, $\Delta_j \equiv M_j \pmod 2$, and $M_j \ge 2 + |\Delta_j|$. Since active steps preserve $\lambda$, telescoping yields $D := \sum_{j=1}^p \Delta_j \equiv \Lambda_d - \Lambda_0 \equiv \varepsilon_{r_0} a \pmod g$, while modulo~$2$ we have $D \equiv \sum_{j=1}^p M_j = d - |E_{\mathrm{act}}| \equiv d \equiv a \equiv \varepsilon_{r_0} a \pmod 2$. Since $\gcd(g, 2) = 1$, $D \equiv \varepsilon_{r_0} a \pmod{2g}$. Because $0 < a < g$, any integer $D = \varepsilon_{r_0} a + 2gm$ ($m \in \mathbb{Z}$) satisfies $|D| \ge a$ ($|D| = a$ if $m = 0$, and $|D| \ge 2g - a > a$ if $|m| \ge 1$). Therefore
 \[
-  \bigl(\rho(u_{qd+r}),\,\rho(v_{qd+r})\bigr) = \begin{cases}
-    (u_{qd+r},\,v_{qd+r}), & 0 \le r < t,\\
-    (u_{qd+2t-2-r},\,v_{qd+2t-2-r}), & t \le r \le 2t - 2,\\
-    (v_{qd+(r-2t+1)\tilde{k}},\,v_{qd+(r-2t+2)\tilde{k}}), & 2t - 1 \le r \le 2t - 2 + a,\\
-    (v_{(q+1)d+\delta\tilde{k}},\,v_{(q+1)d+(1-\delta)\tilde{k}}), & 2t - 1 + a \le r < d. \qquad \square
-  \end{cases}
+d = |E_{\mathrm{act}}| + \sum_{j=1}^p M_j \ge 2(t - 1) + \sum_{j=1}^p (2 + |\Delta_j|) \ge 2(t - 1) + 2p + |D| \ge 2(t - 1) + 2 + a = 2t + a.\qedhere
 \]
+\end{proof}
+
+\begin{lemma}[Sun bound]\label{lem:sunbound}
+If $t = 1$ (so $R = \{0\}$ and $S = I_0 \cup A$ with $A \subseteq U_0$) and $A \ne \emptyset$, then $a \le d - 2$.
+\end{lemma}
+
+\begin{proof}
+Since $1 \le a \le d$ and $a \equiv d \pmod 2$, if $a \ne d$ then $a \le d - 2$. Suppose for contradiction that $a = d$ (so $2 \le d \le g - 1$ and $d\tilde{k} \equiv d \pmod n$) and $A \ne \emptyset$. Because $\varphi(V_I) = I_0$, some $u_{j_0}$ satisfies $\varphi(u_{j_0}) \in U_0$. Pre-composing $\varphi$ with $\alpha^{j_0}$ puts $j_0 = 0$, so $\varphi(u_0) = (\lambda_*, 0, O)$ and $\varphi(v_0) = (\lambda_*, 0, I)$ by Lemma~\ref{lem:sigma}(1). Post-composing $\varphi$ with $\alpha^{-\lambda_*\tilde{k}} \in \Aut(G)$ (which preserves $I_0$ and $U_0$ as $d \mid \tilde{k}$) puts $\varphi(u_0) = (0, 0, O)$ and $\varphi(v_0) = (0, 0, I)$, with $\varphi(v_{\lambda\tilde{k}}) = (\varepsilon_0 \lambda, 0, I)$ ($\varepsilon_0 \in \{\pm 1\}$); post-composing further with $\beta \in \Aut(G)$ if $\varepsilon_0 = -1$ fixes $u_0, v_0$ and achieves $\varphi(v_{\lambda\tilde{k}}) = (\lambda, 0, I)$ for all $\lambda \in \mathbb{Z}_g$. Since $qd\tilde{k} \equiv qd \pmod n$, we have $\varphi(v_{qd}) = (qd \bmod g, 0, I)$ for all $q \in \mathbb{Z}$.
+
+In $H_1 = G[I_0 \cup U_0]$, $(0, 0, O)$ has unique neighbor $(0, 0, I)$, so $u_0 \sim u_{\pm 1}$ forces $\varphi(u_1) = \varphi(u_{-1}) = (0, 0, I)$. Note $(g - d)\tilde{k} \equiv -d\tilde{k} \equiv -d \pmod n$. In $G$, the two paths of length $(d - 1) + 1 + (g - d) = g$
+\begin{align*}
+P_+ &= (u_1, u_2, \dots, u_d, v_d = v_{d\tilde{k}}, v_{(d+1)\tilde{k}}, \dots, v_{g\tilde{k}} = v_0),\\
+P_- &= (u_{-1}, u_{-2}, \dots, u_{-d}, v_{-d} = v_{(g-d)\tilde{k}}, v_{(g-d-1)\tilde{k}}, \dots, v_0)
+\end{align*}
+map under $\varphi$ to closed walks $W_+ = \varphi(P_+)$ and $W_- = \varphi(P_-)$ in $H_1$ of odd length $g = g_0$ starting and ending at $(0, 0, I)$. By Lemma~\ref{lem:arith}(1), $W_+$ and $W_-$ are simple $g$-cycles on $I_0$, so each advances in $\mathbb{Z}_g$ by a constant step in $\{+1, -1\}$. Since $d < g$, step $d \to d + 1$ of $W_+$ goes from $(d, 0, I)$ to $(d + 1, 0, I)$ (step $+1$), and step $d \to d + 1$ of $W_-$ goes from $(g - d, 0, I)$ to $(g - d - 1, 0, I)$ (step $-1$). Therefore
+\begin{equation}\label{eq:Wpm}
+\varphi(u_r) = (r - 1 \bmod g, 0, I) \quad\text{and}\quad \varphi(u_{-r}) = (-(r - 1) \bmod g, 0, I) \qquad (1 \le r \le d).
+\end{equation}
+
+By Lemma~\ref{lem:sigma}(1), $\varphi(v_{1 + \lambda\tilde{k}}) = (b + \delta\lambda \bmod g, 0, I)$ for some $b \in \mathbb{Z}_g$ and $\delta \in \{\pm 1\}$; since $qd \equiv qd\tilde{k} \pmod n$, we have $\varphi(v_{1+qd}) = (b + \delta qd \bmod g, 0, I)$ for all $q \in \mathbb{Z}$. At $q = 0$, $u_1 \sim v_1$ and $\varphi(u_1) = (0, 0, I)$ give $b \equiv s_1 \pmod g$ with $s_1 \in \{\pm 1\}$. At $q = g - 1$, $1 + (g - 1)d = 1 + n - d \equiv -(d - 1) \pmod n$; by~\eqref{eq:Wpm} at $r = d - 1 \ge 1$, $\varphi(u_{-(d-1)}) = (-(d - 2) \bmod g, 0, I)$, so $u_{1+(g-1)d} \sim v_{1+(g-1)d}$ gives
+\begin{equation}\label{eq:I1ends}
+s_1 - \delta d \equiv b + \delta(g - 1)d \equiv -(d - 2) + s_2 \pmod g \qquad\text{for some } s_2 \in \{\pm 1\}.
+\end{equation}
+
+\emph{Subcase $\delta = -1$.} From~\eqref{eq:I1ends}, $E := 2d - 2 + s_1 - s_2 \equiv 0 \pmod g$. Since $s_1 - s_2 \in \{-2, 0, 2\}$, $E$ is even and $\gcd(g, 2) = 1$, so $2g \mid E$. As $2 \le d \le g - 1$, $0 \le E \le 2(g - 1) - 2 + 2 = 2g - 2 < 2g$, forcing $E = 0$, $d = 2$, $s_1 = -1$, and $s_2 = +1$. Then $\varphi(v_3) = (-1 - 2 \bmod g, 0, I) = (-3 \bmod g, 0, I)$, while~\eqref{eq:Wpm} gives $\varphi(u_2) = (1, 0, I)$. Since $u_3 \sim u_2, v_3$: if $\varphi(u_3) \in U_0$, its unique neighbor in $I_0$ would equal both $(1, 0, I)$ and $(-3 \bmod g, 0, I)$, forcing $g \mid 4$, impossible for odd $g \ge 3$; thus $\varphi(u_3) = (c, 0, I) \in I_0$ with $c - 1 = \eta_1 \in \{\pm 1\}$ and $-3 - c = \eta_2 \in \{\pm 1\}$ in $\mathbb{Z}_g$, so $4 + \eta_1 + \eta_2 \in \{2, 4, 6\}$ is an even multiple of odd $g \ge 3$, forcing $g = 3$. Then $n = dg = 6$ and $2 \mid \tilde{k}$, $2\tilde{k} \equiv 2 \pmod 6$, $0 < \tilde{k} < 6$ force $\tilde{k} = 4$. By~\eqref{eq:Wpm}, $\varphi(u_1) = \varphi(u_5) = (0, 0, I)$, $\varphi(u_2) = (1, 0, I)$, and $\varphi(u_4) = (2, 0, I)$; since $\varphi(u_3) \in I_0$ is adjacent to $(1, 0, I)$ and $(2, 0, I)$, looplessness forces $\varphi(u_3) = (0, 0, I)$. Then $v_1, v_3, v_5$ are spoke-adjacent to $u_1, u_3, u_5$ and map into $I_0 \setminus \{(0, 0, I)\} = \{(1, 0, I), (2, 0, I)\}$, yet $\{v_1, v_3, v_5\} = I_1$ is a $3$-cycle in $G(6,4)$, contradicting looplessness by pigeonhole.
+
+\emph{Subcase $\delta = +1$.} From~\eqref{eq:I1ends}, $s_1 - s_2 - 2 \equiv 0 \pmod g$ with $s_1 - s_2 - 2 \in \{-4, -2, 0\}$; since odd $g \ge 3$ divides neither $2$ nor $4$, we get $s_1 = +1$, $s_2 = -1$, and $\varphi(v_{1+qd}) = (1 + qd \bmod g, 0, I)$ for all $q \in \mathbb{Z}$. For each $q \ge 0$, $\varphi(u_{qd})$ is adjacent in $H_1$ to $\varphi(v_{qd}) = (qd \bmod g, 0, I)$: put $z_q := 1, \eta_q := 0$ if $\varphi(u_{qd}) = (qd \bmod g, 0, O)$, and put $z_q := 0$ with $\eta_q \in \{\pm 1\}$ defined by $\varphi(u_{qd}) = (qd + \eta_q \bmod g, 0, I)$ otherwise, so $|\eta_q| = 1 - z_q$ and $\eta_q \equiv 1 - z_q \pmod 2$. On the $d$-step walk $Q_q = (\varphi(u_{qd}), \dots, \varphi(u_{(q+1)d}))$ in $H_1$, let $S_q$ be the number of spoke steps and $\Delta_q \in \mathbb{Z}$ be the sum of the $d - S_q$ inner step signs in $\{\pm 1\}$. Because $d \ge 2$, the initial step ($z_q = 1 \implies$ spoke) and final step ($z_{q+1} = 1 \implies$ spoke) are distinct, so $S_q \ge z_q + z_{q+1}$ and $S_q \equiv z_{q+1} - z_q \pmod 2$. Hence $|\Delta_q| \le d - S_q \le d - z_q - z_{q+1}$, $\Delta_q \equiv d - S_q \equiv d - z_q - z_{q+1} \equiv d + \eta_{q+1} - \eta_q \pmod 2$, and $\Delta_q \equiv ((q+1)d + \eta_{q+1}) - (qd + \eta_q) = d + \eta_{q+1} - \eta_q \pmod g$. By $\gcd(g, 2) = 1$, $\Delta_q = d + \eta_{q+1} - \eta_q + 2\mu_q g$ for some $\mu_q \in \mathbb{Z}$, with $|\eta_{q+1} - \eta_q| \le 2 - z_q - z_{q+1}$ and $g \ge d + 1$:
+\begin{itemize}[leftmargin=1.5em]
+\item if $\mu_q \ge 1$, then $\Delta_q \ge d - 2 + 2(d + 1) = 3d > d \ge |\Delta_q|$, impossible;
+\item if $\mu_q \le -2$, then $\Delta_q \le d + 2 - 4(d + 1) = -3d - 2 < -d \le -|\Delta_q|$, impossible;
+\item if $\mu_q = -1$, then $-d + z_q + z_{q+1} \le \Delta_q \le d + (2 - z_q - z_{q+1}) - 2(d + 1) = -d - z_q - z_{q+1}$, forcing $z_q = z_{q+1} = 0$, $g = d + 1$, $\eta_q = -1$, $S_q = 0$, and $\Delta_q = -d$; then all $d$ steps of $Q_q$ are $-1$ inner steps, so $\varphi(u_{qd+1}) = (qd - 2 \bmod g, 0, I)$, whereas $u_{qd+1} \sim v_{qd+1}$ requires $(1 + qd) - (qd - 2) = 3 \equiv \pm 1 \pmod g$, impossible for odd $g \ge 3$.
 \end{itemize}
+Thus $\mu_q = 0$, so $d + \eta_{q+1} - \eta_q = \Delta_q \le d - z_q - z_{q+1}$, i.e.\ $\eta_{q+1} - \eta_q \le -z_q - z_{q+1}$ for all $q \ge 0$. We prove $z_q = 0$ and $\eta_q = -1$ for all $q \ge 1$ by induction on $q$: for $q = 1$, $z_0 = 1, \eta_0 = 0$ give $\eta_1 \le -1 - z_1 \le -1$, which with $|\eta_1| = 1 - z_1 \le 1$ forces $z_1 = 0, \eta_1 = -1$; if $z_q = 0, \eta_q = -1$, then $\eta_{q+1} + 1 \le -z_{q+1}$, i.e.\ $\eta_{q+1} \le -1 - z_{q+1} \le -1$, forcing $z_{q+1} = 0, \eta_{q+1} = -1$. At $q = g$, $u_{gd} = u_n = u_0$ gives $0 = z_g = z_0 = 1$, a contradiction.
+\end{proof}
 
-\medskip
-\noindent\textbf{Verification.}
-These proofs were developed with AI assistance and formally verified in Lean~4 without \texttt{sorry} or non-standard axioms~\cite{Le26}.
+\subsection{Explicit closed-form retractions ($d \ge 2$)}
 
-\begin{thebibliography}{2}
+\begin{lemma}[Modular retractions for Families I--III]\label{lem:retractions}
+Assume $d \ge 2$, $g = n/d \ge 3$ is odd, $1 \le a \le d$, $a \equiv d \pmod 2$, and $a\tilde{k} \equiv d \pmod n$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item The cycle $I_0$ is a retract of $G$.
+\item Let $1 \le t \le d - 1$ satisfy $2t + a \le d$, and let $S := I_0 \cup A$ ($A \subseteq U_0$) if $t = 1$, or $S := \bigcup_{m=0}^{t-1}(I_m \cup U_m)$ if $2 \le t \le d - 1$. Then $S$ is a retract of $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For every integer $m \in \mathbb{Z}$, write $m = qd + r$ with $q = \lfloor m/d \rfloor \in \mathbb{Z}$ and $r = m \bmod d \in \{0, \dots, d-1\}$. Shifting $m$ by $n = gd$ shifts $q$ by $g$ while preserving $r$, which shifts $qd$ and $(q+1)d$ by $gd = n \equiv 0 \pmod n$; thus every formula below depends only on $m \bmod n$. Also write $\tilde{k} = bd$ ($b \in \mathbb{Z}$); then $m + \tilde{k} = (q + b)d + r$ has quotient $q + b$ and the same remainder~$r$.
+
+(1) Following~\cite[Eq.~(4)]{GMK24}, set
+\[
+\rho(u_{qd+r}) := \begin{cases}
+v_{qd + (r+1)\tilde{k}}, & 0 \le r \le a - 1,\\
+v_{(q+1)d + \tilde{k}}, & a \le r < d,\ r \equiv a \pmod 2,\\
+v_{(q+1)d}, & a < r < d,\ r \not\equiv a \pmod 2,
+\end{cases}
+\]
+and set $\rho(v_m) := v_{l - \tilde{k}}$ whenever $\rho(u_m) = v_l$. Every output has index a multiple of $d$ (as $d \mid \tilde{k}$), so $\rho(V) \subseteq I_0$; at $r = 0 < a$, $\rho(u_{qd}) = v_{qd+\tilde{k}}$ gives $\rho(v_{qd}) = v_{qd}$, so $\rho|_{I_0} = \id_{I_0}$ and $\rho(V) = I_0$. Each spoke $u_m v_m$ maps to $v_l v_{l-\tilde{k}} \in E_I(n,k)$. Since $\rho(u_{qd+r}) = v_{qd + c(r)}$ with $c(r) \in \mathbb{Z}_n$ independent of $q$, shifting $m \mapsto m + \tilde{k}$ shifts $q \mapsto q + b$ and $qd \mapsto qd + \tilde{k}$, so $\rho(v_m)\rho(v_{m+\tilde{k}}) = v_{l-\tilde{k}} v_l \in E_I(n,k)$. For outer edges $u_{qd+r} u_{qd+r+1}$ ($0 \le r \le d - 1$):
+\begin{itemize}[leftmargin=1.5em]
+\item if $0 \le r \le a - 2$, the images are $v_{qd+(r+1)\tilde{k}}$ and $v_{qd+(r+2)\tilde{k}}$ in $E_I(n,k)$;
+\item if $r = a - 1 < d - 1$, then $\rho(u_{qd+a-1}) = v_{qd+a\tilde{k}} = v_{(q+1)d}$ (using $a\tilde{k} \equiv d \pmod n$) and $\rho(u_{qd+a}) = v_{(q+1)d+\tilde{k}}$;
+\item if $r = a - 1 = d - 1$ ($a = d$), then $\rho(u_{qd+d-1}) = v_{qd+d\tilde{k}} = v_{(q+1)d}$ and $\rho(u_{(q+1)d}) = v_{(q+1)d+\tilde{k}}$;
+\item if $a \le r \le d - 2$, $r$ and $r + 1$ have opposite parities in $\{a, \dots, d-1\}$, giving $\{v_{(q+1)d}, v_{(q+1)d+\tilde{k}}\} \in E_I(n,k)$;
+\item if $r = d - 1 > a - 1$, then $a \le d - 2$ and $d - 1 \equiv a - 1 \not\equiv a \pmod 2$, so $\rho(u_{qd+d-1}) = v_{(q+1)d}$ and $\rho(u_{(q+1)d}) = v_{(q+1)d+\tilde{k}}$.
+\end{itemize}
+Thus $\rho \in \End(G)$ retracts $G$ onto $I_0$.
+
+(2) Put $\delta(r) := (r - (2t - 1 + a)) \bmod 2 \in \{0, 1\}$, and define $(\rho(u_{qd+r}), \rho(v_{qd+r}))$ for $0 \le r < d$ on four zones:
+\begin{itemize}[leftmargin=1.5em]
+\item \emph{Zone 1 ($0 \le r \le t - 1$):} $\rho(v_{qd+r}) := v_{qd+r}$, and $\rho(u_{qd+r}) := u_{qd+r}$ except when $r = 0$ and $u_{qd} \notin S$ (possible only when $t = 1$ and $u_{qd} \notin A$), in which case $\rho(u_{qd}) := v_{qd+\tilde{k}}$;
+\item \emph{Zone 2 ($t \le r \le 2t - 2$, nonempty iff $t \ge 2$):} $(\rho(u_{qd+r}), \rho(v_{qd+r})) := (u_{qd+2t-2-r},\, v_{qd+2t-2-r})$;
+\item \emph{Zone 3 ($2t - 1 \le r \le 2t - 2 + a$):} $(\rho(u_{qd+r}), \rho(v_{qd+r})) := (v_{qd+(r-2t+1)\tilde{k}},\, v_{qd+(r-2t+2)\tilde{k}})$;
+\item \emph{Zone 4 ($2t - 1 + a \le r \le d - 1$, nonempty since $2t + a \le d$):} $\rho(u_{qd+r}) := v_{(q+1)d + \delta(r)\tilde{k}}$ and $\rho(v_{qd+r}) := v_{(q+1)d + (1 - \delta(r))\tilde{k}}$.
+\end{itemize}
+Every $x \in S$ falls in Zone~1 with $\rho(x) = x$, and every output lies in $S$ (Zone~2 has $0 \le 2t - 2 - r \le t - 2$ when $t \ge 2$, and Zones~3--4 output vertices in $I_0 \subseteq S$), so $\rho|_S = \id_S$ and $\rho(V) = S$. For spokes $u_{qd+r} v_{qd+r}$: Zone~1 gives $u_{qd+r} v_{qd+r} \in E_S(n,k)$ or $v_{qd+\tilde{k}} v_{qd} \in E_I(n,k)$; Zone~2 gives $u_{qd+2t-2-r} v_{qd+2t-2-r} \in E_S(n,k)$; Zone~3 gives $v_{qd+(r-2t+1)\tilde{k}} v_{qd+(r-2t+2)\tilde{k}} \in E_I(n,k)$; and Zone~4 gives $\{v_{(q+1)d}, v_{(q+1)d+\tilde{k}}\} \in E_I(n,k)$. For inner edges $v_m v_{m+\tilde{k}}$, across all four zones $\rho(v_{qd+r}) = v_{qd + c(r)}$ with $c(r)$ depending only on~$r$, so shifting $q \mapsto q + b$ yields $\rho(v_{m+\tilde{k}}) = v_{qd + c(r) + \tilde{k}}$, inner-adjacent to $\rho(v_m)$. Finally, for outer edges $u_{qd+r} u_{qd+r+1}$ ($0 \le r \le d - 1$):
+\begin{itemize}[leftmargin=1.5em]
+\item for $0 \le r \le t - 2$ ($t \ge 2$, so $U_0 \subseteq S$), $\rho$ maps $u_{qd+r} u_{qd+r+1}$ to $u_{qd+r} u_{qd+r+1} \in E_O(n,k)$;
+\item at $r = t - 1$ ($t \ge 2$), $\rho(u_{qd+t-1}) = u_{qd+t-1}$ and $\rho(u_{qd+t}) = u_{qd+t-2}$ (Zone~2), adjacent in $E_O(n,k)$;
+\item for $t \le r \le 2t - 3$ ($t \ge 3$), $\rho(u_{qd+r}) = u_{qd+2t-2-r}$ and $\rho(u_{qd+r+1}) = u_{qd+2t-3-r}$, adjacent in $E_O(n,k)$;
+\item at $r = 2t - 2$, $\rho(u_{qd+2t-1}) = v_{qd}$ (start of Zone~3), while $\rho(u_{qd+2t-2})$ is $u_{qd}$ when $t \ge 2$ or when $t = 1$ and $u_{qd} \in A$ (giving the spoke $u_{qd} v_{qd}$), and is $v_{qd+\tilde{k}}$ when $t = 1$ and $u_{qd} \notin A$ (giving $v_{qd+\tilde{k}} v_{qd} \in E_I(n,k)$);
+\item for $2t - 1 \le r \le 2t - 3 + a$, $\rho(u_{qd+r}) = v_{qd+(r-2t+1)\tilde{k}}$ and $\rho(u_{qd+r+1}) = v_{qd+(r-2t+2)\tilde{k}}$ lie in $E_I(n,k)$;
+\item at $r = 2t - 2 + a$, $\rho(u_{qd+2t-2+a}) = v_{qd+(a-1)\tilde{k}}$ and $\delta(2t - 1 + a) = 0$ gives $\rho(u_{qd+2t-1+a}) = v_{(q+1)d} = v_{qd+a\tilde{k}}$, adjacent in $E_I(n,k)$;
+\item for $2t - 1 + a \le r \le d - 2$, $\delta(r) + \delta(r+1) = 1$, giving $\{v_{(q+1)d}, v_{(q+1)d+\tilde{k}}\} \in E_I(n,k)$;
+\item at $r = d - 1$, $(d - 1) - (2t - 1 + a) = d - 2t - a$ is even (since $a \equiv d \pmod 2$), so $\delta(d - 1) = 0$ and $\rho(u_{qd+d-1}) = v_{(q+1)d}$, whereas $\rho(u_{(q+1)d})$ (Zone~1 at $r' = 0$) is either $u_{(q+1)d}$ (spoke-adjacent to $v_{(q+1)d}$) or $v_{(q+1)d+\tilde{k}}$ (inner-adjacent to $v_{(q+1)d}$).
+\end{itemize}
+Hence $\rho \in \End(G)$ is a retraction onto $S$.
+\end{proof}
+
+Combining Lemma~\ref{lem:sigma}, Lemma~\ref{lem:bandbound} (for $2 \le t \le d - 1$), Lemma~\ref{lem:sunbound} (for $t = 1, A \ne \emptyset$, where $a \le d - 2$ is $2\cdot 1 + a \le d$), and Lemma~\ref{lem:retractions} completes the proof of Theorem~\ref{thm:conj41}.
+
+\section{Proof of Theorem~\ref{thm:caseE} (Elimination of Lemma~3.17(e))}
+
+Suppose for contradiction that $0 < k < n/2$, $d := \gcd(n,k) \ge 2$, $m := n/d \ge 3$ ($n = dm \ge 6$), and $\psi : G(n,k) \xrightarrow{\sim} \uCay(M,C)$ for a monoid $(M, \cdot, e)$, $C \subseteq M$ with $|C| = 2$, $g \in C$, and $c \equiv \mu k \pmod n$ ($\mu \in \{+1, -1\}$) satisfying $g \cdot \psi(x) = \psi(\alpha^c(x))$ for all $x \in V := V(G(n,k))$. Pulling the multiplication back along $\psi$ ($x \cdot y := \psi^{-1}(\psi(x)\psi(y))$) makes $(V, \cdot, e)$ a monoid with $\uCay(V, C) = G := G(n,k)$ and $\lambda_g = \alpha^c$.
+
+Since $\alpha^c \ne \id_V$ ($c \equiv \pm k \not\equiv 0 \pmod n$), $g = \lambda_g(e) \ne e$, so $\{e, g\} \in E(G)$. If $e = u_{i_0} \in V_O$, then $g = \alpha^c(u_{i_0}) = u_{i_0+c}$ would force $c \equiv \pm 1 \pmod n$ and $k = 1$, contradicting $\gcd(n,k) = d \ge 2$. Thus $e = v_{i_0} \in V_I$; transporting the monoid structure by $\alpha^{-i_0} \in \Aut(G)$ (which commutes with $\alpha^c$) places $e = v_0$ and $g = v_c$. Since $\gcd(c/d, m) = 1$, $g^j = \alpha^{jc}(v_0) = v_{jc}$ has order $m$ ($g^m = e$, $g^{-1} := g^{m-1} = v_{-c}$). Write $C = \{g, h\}$ ($h \ne g$). Because $h \in \{e\} \cup N_G(v_0) = \{e, g, g^{-1}, u_0\}$, if $h \in \{e, g^{-1}\}$ then $\uCay(V, C) = \uCay(V, \{g\})$ (since $\{x, x g^{-1}\} = \{yg, y\}$ for $y = x g^{-1}$) in which every vertex $x$ has neighbors only in $\{R_g(x), R_{g^{-1}}(x)\}$ of size $\le 2$, contradicting $3$-regularity of $G$. Hence $h = u_0$.
+
+Set $r := R_g$ and $s := R_h$. By associativity, $\lambda_z \circ r = r \circ \lambda_z$ and $\lambda_z \circ s = s \circ \lambda_z$ for all $z \in V$. Since $\langle c \rangle = d\mathbb{Z}_n$, $\langle \lambda_g \rangle = \langle \alpha^d \rangle$, so $r$ and $s$ commute with $\alpha^{qd}$ for all $q \in \mathbb{Z}$. Also $r^m = \id_V$, and for every $z \in V$ and $xy \in E(G)$ (say $xc_0 = y$ or $yc_0 = x$ with $c_0 \in C$), $(zx)c_0 = zy$ or $(zy)c_0 = zx$, so $\lambda_z(x) = \lambda_z(y)$ or $\lambda_z(x)\lambda_z(y) \in E(G)$.
+
+\begin{lemma}[Directed cycles of $r$ and $s$]\label{lem:cycles}
+Let $f \in \{r, s\}$ and let $Z = (z_0, \dots, z_{\ell-1})$ be a directed $f$-cycle of $\ell \ge 3$ pairwise distinct vertices ($f(z_q) = z_{q+1 \bmod \ell}$). Then either $Z = I_i$ ($\ell = m$, $f|_Z = \alpha^{\pm k}$) or $Z = V_O$ ($\ell = n$); in both cases $\alpha^{2k}(Z) = Z$. For $f = r$, $\ell = n$ cannot occur: $r^2(u) = u$ for all $u \in V_O$, and if $r$ maps any $v \in I_i$ to an inner neighbor of $v$, then $r|_{I_i} = \alpha^{\pm k}$.
+\end{lemma}
+
+\begin{proof}
+Since $z_0, \dots, z_{\ell-1}$ are distinct with $\ell \ge 3$ and $f(x) \in \{x\} \cup N_G(x)$, $Z$ is a simple cycle in $G$. If $Z$ contains an inner edge, say $f(v_j) = v_{j + \nu k}$ ($\nu \in \{\pm 1\}$), then $\alpha^d$-equivariance of $f$ gives $f(v_{j+td}) = \alpha^{td}(f(v_j)) = v_{j+td+\nu k}$ for all $t \in \mathbb{Z}$, so $f$ acts on $I_{j \bmod d}$ as the single $m$-cycle $\alpha^{\nu k}$ and $Z = I_{j \bmod d}$. Otherwise $Z$ uses no inner edges; since each $v \in V_I$ is incident to only one non-inner edge (its spoke), $Z \cap V_I = \emptyset$, forcing $Z \subseteq V_O$ and hence $Z = V_O$ ($\ell = n$). Both $I_i$ (as $d \mid 2k$) and $V_O$ are $\alpha^{2k}$-invariant. When $f = r$, $r^m = \id_V$ forces $\ell \mid m < dm = n$, ruling out $Z = V_O$; thus every $u \in V_O$ has $r$-orbit size $1$ or $2$ ($r^2(u) = u$), while the same $\alpha^d$-equivariance calculation shows that $r(v_j) = v_{j+\nu k}$ forces $r|_{I_{j \bmod d}} = \alpha^{\nu k}$.
+\end{proof}
+
+\begin{lemma}[Outer digon at $h$]\label{lem:hgh}
+We have $hg \ne h$. Up to conjugating by $\beta$, $hg = u_1$, $r(u_1) = u_0$, $hg^2 = h$, $r^2(y) = y$ for all $y \in \ImSet(s)$, and $\lambda_h \circ \alpha^{2k} = \lambda_h$.
+\end{lemma}
+
+\begin{proof}
+Suppose $hg = h$. Then $r(s(x)) = x(hg) = xh = s(x)$, so $\ImSet(s) \subseteq \Fix(r)$. If some $y \in V$ had $r(y) \ne y$ and $r^2(y) = y$, then $y \notin \Fix(r) \supseteq \ImSet(s)$ (so $s^{-1}(\{y\}) = \emptyset$) and $r^{-1}(y) = r(y)$, whence $N_G(y) \subseteq \{r(y), r^{-1}(y), s(y)\} \cup s^{-1}(\{y\}) = \{r(y), s(y)\}$ has size $\le 2 < 3$, impossible. Thus $r$ has no $2$-cycles, so Lemma~\ref{lem:cycles} gives $r|_{V_O} = \id_{V_O}$. Consequently no outer edge $\{u_i, u_{i+1}\}$ ($i \in \mathbb{Z}_n$) is covered by $r$ or by $\{v, s(v)\}$ ($v \in V_I$), so each of the $n$ distinct outer edges ($n \ge 6$) equals $\{u, s(u)\}$ for some $u \in V_O$. By cardinality, $s(u_i) \ne u_i$ for all $i \in \mathbb{Z}_n$ and $u \mapsto \{u, s(u)\}$ is a bijection $V_O \to E_O(n,k)$. Writing $s(u_0) = u_\eta$ ($\eta \in \{\pm 1\}$), bijectivity onto $E_O(n,k)$ forbids backtracking $s(u_{(j+1)\eta}) = u_{j\eta}$ and inductively forces $s(u_{j\eta}) = u_{(j+1)\eta}$ for all $j \ge 0$, i.e., $s(u_i) = u_{i+\eta}$ for all $i \in \mathbb{Z}_n$. By induction on $j \ge 0$, $h^{j+1} = s^j(u_0) = u_{j\eta}$ ($j=0$: $h = u_0$; $j \to j+1$: $h^{j+2} = s(u_{j\eta}) = u_{(j+1)\eta}$). Setting $t := 1$ if $\eta\mu = 1$ and $t := m - 1$ if $\eta\mu = -1$, we have $\lambda_{g^t} = \alpha^{\eta k}$, so $g^t h = u_{\eta k} = h^{k+1}$, whereas induction on $q \ge 0$ gives $hg^q = h$ ($he = h$, $hg^{q+1} = (hg^q)g = h$). Left-multiplying $h^{k+1} = g^t h$ by $h$ gives $u_{(k+1)\eta} = h^{k+2} = h(g^t h) = (hg^t)h = h^2 = u_\eta$, so $n \mid k$, contradicting $0 < k < n/2$.
+
+Hence $hg \ne h$. By Lemma~\ref{lem:cycles} at $h = u_0 \in V_O$, $hg^2 = r^2(u_0) = u_0 = h$ and $hg \in N_G(u_0) = \{u_1, u_{-1}, v_0\}$. Here $hg \ne v_0 = e$, else $h = (hg)g^{-1} = g^{-1} = v_{-c} \in V_I$. Thus $hg \in \{u_1, u_{-1}\}$; transporting by $\beta \in \Aut(G)$ if $hg = u_{-1}$ (fixing $e = v_0, h = u_0$ and negating $\mu$) achieves $hg = u_1$, $r(u_1) = u_0$, and $hg^2 = h$. Then $r^2(xh) = x(hg^2) = xh$ for all $x \in V$. Also $hg^{-2} = (hg^2)(g^{-1})^2 = h$ (where $g^{-1} = g^{m-1}$), so $hg^{2\mu} = h$ and $\lambda_h(\alpha^{2k}(z)) = h(g^{2\mu} z) = (hg^{2\mu})z = \lambda_h(z)$ for all $z \in V$.
+\end{proof}
+
+\begin{lemma}[Inner cycles and left ideal $\ImSet(s) = V_O$]\label{lem:ideal}
+Every inner cycle $I_{r_0}$ ($r_0 \in \mathbb{Z}_d$) satisfies $r|_{I_{r_0}} = \alpha^{\nu_{r_0} k}$ for some $\nu_{r_0} \in \{\pm 1\}$ (with $\nu_0 = \mu$). Consequently $\ImSet(s) = V_O$, $s(v_i) = u_i$ for all $i \in \mathbb{Z}_n$, and $\lambda_x(V_O) \subseteq V_O$ for all $x \in V$.
+\end{lemma}
+
+\begin{proof}
+Suppose $r$ does not rotate $W := I_{r_0}$. By Lemma~\ref{lem:cycles}, $r$ covers no edge of $G[W]$; since edges of $G[W]$ have both endpoints in $W$, all $m$ edges of $G[W]$ are covered by $\{\{w, s(w)\} : w \in W\}$, so $w \mapsto \{w, s(w)\}$ bijects $W$ onto $E(G[W])$ and $s|_W = \alpha^{\nu k}$ ($\nu \in \{\pm 1\}$) by $\alpha^d$-equivariance, of period $m \ge 3$. By finiteness of $V$, choose the least $p \ge 1$ such that $h^{i+p} = h^i$ for some $i \ge 1$, and set $z_q := h^{i+q}$ ($0 \le q < p$). Minimality of $p$ makes $Z = (z_0, \dots, z_{p-1})$ a directed $s$-cycle of $p$ distinct vertices. For $w \in W$, $s^{i+p}(w) = wh^{i+p} = wh^i = s^i(w)$ yields $m \mid p$, so $p \ge m \ge 3$. By Lemma~\ref{lem:cycles}, $\alpha^{2k}(Z) = Z$. Since $0 < 2k < n$, $\alpha^{2k}(z_0) \in Z \setminus \{z_0\}$; yet $\lambda_h(z_q) = h^{i+q+1} = z_{q+1 \bmod p}$ is injective on $Z$, contradicting $\lambda_h(\alpha^{2k}(z_0)) = \lambda_h(z_0)$ (Lemma~\ref{lem:hgh}).
+
+Thus $r(v_i) = v_{i + \nu_{i \bmod d} k}$ for all $i \in \mathbb{Z}_n$ (with $v_{\mu k} = g = r(v_0) = v_{\nu_0 k} \implies \nu_0 = \mu$ as $2k < n$). Since $2k < n$, $r^2(v_i) = v_{i + 2\nu_{i \bmod d} k} \ne v_i$, so Lemma~\ref{lem:hgh} gives $v_i \notin \ImSet(s)$ and hence $\ImSet(s) \subseteq V_O$. Also $r(V_I) = V_I$ and $r(V_O) = V_O$ (as $r$ is bijective), so no spoke $\{u_i, v_i\}$ is covered by $r$, nor as $\{u_i, s(u_i)\}$ since $s(u_i) \in V_O$; hence $s(v_i) = u_i$ for all $i \in \mathbb{Z}_n$. Therefore $\ImSet(s) = V_O$, and $\lambda_x(yh) = (xy)h \in \ImSet(s) = V_O$ gives $\lambda_x(V_O) \subseteq V_O$.
+\end{proof}
+
+\begin{proof}[End of proof of Theorem~\ref{thm:caseE}]
+Set $\sigma_i := \mu \nu_{i \bmod d} \in \{\pm 1\}$ for $i \in \mathbb{Z}_n$, so $\sigma_0 = \mu^2 = +1$ and $v_i g = v_{i + \sigma_i c} = \alpha^{\sigma_i c}(v_i) = g^{\sigma_i} v_i$. By induction on $t \ge 0$, $v_i g^t = g^{\sigma_i t} v_i$ ($v_i e = e v_i$; $v_i g^{t+1} = (v_i g^t)g = g^{\sigma_i(t+1)} v_i$). Choose $t_0 \ge 0$ with $t_0 c \equiv d \pmod n$ ($\lambda_{g^{t_0}} = \alpha^d$). Then $\lambda_{v_i}(\alpha^{qd}(z)) = v_i(g^{qt_0} z) = g^{\sigma_i q t_0}(v_i z) = \alpha^{\sigma_i qd}(\lambda_{v_i}(z))$ for all $q \ge 0$ (hence all $q \in \mathbb{Z}$ as $\alpha^{md} = \id_V$). Since $\lambda_{v_i}(u_0) = v_i h = s(v_i) = u_i$ (Lemma~\ref{lem:ideal}), we get $\lambda_{v_i}(u_d) = \alpha^{\sigma_i d}(u_i) = u_{i + \sigma_i d}$. By Lemma~\ref{lem:ideal}, $\lambda_{v_i}(u_q) = u_{a_q} \in V_O$ ($0 \le q \le d$) with $a_{q+1} - a_q \equiv \delta_q \pmod n$ for a unique $\delta_q \in \{-1, 0, +1\}$ ($n \ge 6$). Setting $S_* := \sum_{q=0}^{d-1} \delta_q$, we have $|S_*| \le d$ and $S_* \equiv a_d - a_0 \equiv \sigma_i d \pmod n$; since $|S_* - \sigma_i d| \le 2d < 3d \le md = n$, we get $S_* = \sigma_i d$, forcing $\delta_q = \sigma_i$ for all $0 \le q < d$ and $\lambda_{v_i}(u_{j_0}) = u_{i + \sigma_i j_0}$ ($0 \le j_0 \le d$). Writing any $j \in \mathbb{Z}$ as $qd + j_0$ ($0 \le j_0 < d$) gives
+\[
+\lambda_{v_i}(u_j) = \lambda_{v_i}(\alpha^{qd}(u_{j_0})) = \alpha^{\sigma_i qd}(u_{i + \sigma_i j_0}) = u_{i + \sigma_i j} \qquad (i, j \in \mathbb{Z}_n).
+\]
+
+Commuting $\lambda_{v_i}$ with $r$ and $s$ at $u_0$ yields $r(u_i) = r(\lambda_{v_i}(u_0)) = \lambda_{v_i}(r(u_0)) = \lambda_{v_i}(u_1) = u_{i + \sigma_i}$, and writing $s(u_0) = u_\theta$ ($\theta \in \{-1, 0, +1\}$, as $s(u_0) \in V_O \cap (\{u_0\} \cup N_G(u_0))$), $s(u_i) = \lambda_{v_i}(s(u_0)) = u_{i + \sigma_i \theta}$. Since $r^2(u_i) = u_i$ (Lemma~\ref{lem:cycles}), $u_{i + \sigma_i + \sigma_{i + \sigma_i}} = u_i$; as $n \ge 6$ and $|\sigma_i + \sigma_{i+\sigma_i}| \le 2$, we get $\sigma_{i + \sigma_i} = -\sigma_i$. By induction on integers $j \ge 0$, $\sigma_{2j} = +1$ and $\sigma_{2j+1} = -1$: for $j = 0$, $\sigma_0 = +1$ gives $\sigma_1 = \sigma_{0 + \sigma_0} = -1$; if $\sigma_{2j} = +1$ and $\sigma_{2j+1} = -1$, then $\sigma_{2j+2} = -1$ would force $-1 = \sigma_{2j+1} = \sigma_{(2j+2) + \sigma_{2j+2}} = -\sigma_{2j+2} = +1$, impossible, so $\sigma_{2j+2} = +1$ and $\sigma_{2j+3} = \sigma_{(2j+2) + 1} = -1$. Since $\sigma_n = \sigma_0 = +1$, $n$ is even and $\sigma_i = (-1)^i$ for all $i \in \mathbb{Z}_n$, so $r(u_i) = u_{i + (-1)^i}$.
+
+For the outer edge $\{u_{-1}, u_0\}$, $r(u_0) = u_1 \ne u_{-1}$, $r(u_{-1}) = u_{-2} \ne u_0$ ($n \ge 6$ even), and $s(v_j) = u_j$, so $\{u_{-1}, u_0\}$ must equal $\{u_0, s(u_0)\} = \{u_0, u_\theta\}$ or $\{u_{-1}, s(u_{-1})\} = \{u_{-1}, u_{-1-\theta}\}$, both forcing $\theta = -1$. Thus $s(u_i) = u_{i - (-1)^i}$ and $h^2 = s(u_0) = u_{-1}$. Hence $R_{gh}(u_i) = s(r(u_i)) = u_{i + (-1)^i - (-1)^{i+(-1)^i}} = u_{i + 2(-1)^i}$. By induction on $j \ge 0$, $h(gh)^j = u_{2j}$ ($j=0$: $h = u_0$; $j \to j+1$: $R_{gh}(u_{2j}) = u_{2j+2}$) and $h^2(gh)^j = u_{-1-2j}$ ($j=0$: $h^2 = u_{-1}$; $j \to j+1$: $R_{gh}(u_{-1-2j}) = u_{-1-2j-2}$ as $-1 - 2j$ is odd). At $j = k$, $h(gh)^k = u_{2k} = \alpha^{2k}(u_0) = g^{2\mu} h$. Left-multiplying by $h$ and applying $hg^{2\mu} = h$ (Lemma~\ref{lem:hgh}) yields
+\[
+u_{-1 - 2k} = h^2(gh)^k = h(g^{2\mu} h) = (hg^{2\mu})h = h^2 = u_{-1},
+\]
+so $n \mid 2k$, contradicting $0 < 2k < n$.
+\end{proof}
+
+\nocite{LeanRepo}
+\section*{Verification and Acknowledgments}
+AI tools alongside formal and computational checks were used in working out and verifying the results in this note. A complete Lean~4 formalization of Theorems~\ref{thm:conj41} and~\ref{thm:caseE} (verified without \texttt{sorry} or non-standard axioms), together with the standalone verification script \texttt{scripts/verify\_generalized\_petersen.py} checking all $G(n,k)$ with $3 \le n \le 16$ and explicit monoid constructions, is available at~\cite{LeanRepo}.
+
+\begin{thebibliography}{9}
+
+\bibitem{FGW71}
+R.~Frucht, J.~E.~Graver, and M.~E.~Watkins,
+\emph{The groups of the generalized Petersen graphs},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{70} (1971), 211--218 (\texttt{doi:10.1017/S0305004100049811}).
+
 \bibitem{GMK24}
-I.~Garc\'ia-Marco and K.~Knauer, \emph{Beyond symmetry in generalized Petersen graphs}, J.\ Algebraic Combin.\ \textbf{59} (2024), no.~2, 331--357, \texttt{arXiv:2202.06785}.
-\bibitem{Le26}
-L.~V.~H.~Le, \emph{Lean~4 formalization of Conjectures~3.18 and~4.1 on generalized Petersen graphs}, GitHub repository, 2026, \url{https://github.com/linhle123/garcia-marco-knauer-generalized-petersen}.
+I.~Garc\'ia-Marco and K.~Knauer,
+\emph{Beyond symmetry in generalized Petersen graphs},
+J.\ Algebraic Combin.\ \textbf{59} (2024), no.~2, 331--357 (\texttt{doi:10.1007/s10801-023-01282-y}; \texttt{arXiv:2202.06785}).
+
+\bibitem{LeanRepo}
+L.~V.~H.~Le,
+\emph{Lean 4 formalization of Conjectures 3.18 and 4.1 on generalized Petersen graphs},\\
+\url{https://github.com/linh-math-proofs/garcia-marco-knauer-generalized-petersen}.
+
+\bibitem{LS97}
+M.~Lovre\v{c}i\v{c} Sara\v{z}in,
+\emph{A note on the generalized Petersen graphs that are also Cayley graphs},
+J.\ Combin.\ Theory Ser.\ B \textbf{69} (1997), no.~2, 226--229 (\texttt{doi:10.1006/jctb.1997.1729}).
+
+\bibitem{NS95}
+R.~Nedela and M.~\v{S}koviera,
+\emph{Which generalized Petersen graphs are Cayley graphs?},
+J.\ Graph Theory \textbf{19} (1995), no.~1, 1--11 (\texttt{doi:10.1002/jgt.3190190102}).
+
 \end{thebibliography}
 
 \end{document}
