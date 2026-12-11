@@ -6,7 +6,7 @@
 
 In *Journal of Algebraic Combinatorics* 59 (2024), García-Marco and Knauer (arXiv:2202.06785) conjectured that the generalized Petersen graph $G(n,k)$ ($0 < k < n/2$) is a monoid graph $\Cay(M,C)$ with $|C| = 2$ if and only if $(n,k) \in \{(5,2), (10,3)\}$, $k^2 \equiv 1 \pmod n$, or $k^2 \equiv \pm k \pmod n$ (Conjecture 3.18), and that the image of any endomorphism of a non-bipartite generalized Petersen graph is a retract (Conjecture 4.1). We prove both conjectures in the affirmative: for Conjecture 4.1 we classify all proper endomorphism images of non-bipartite $G(n,k)$ via parity and Chinese remainder walk bounds and construct explicit modular retractions onto each, and for Conjecture 3.18 we unconditionally rule out the remaining open branch Lemma 3.17(e).
 
-- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom.
+- **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module.
 - **Versions.** Lean `v4.33.1` (`leanprover/lean4:v4.33.1`) and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`.
 - **Size.** 3 Lean modules (7,104 lines total).
 
@@ -18,18 +18,23 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 
 | check | result |
 |---|---|
-| Lean kernel build | Verified with `lake build` (`0` `sorry`, axioms: `propext`, `Classical.choice`, `Quot.sound`). |
-| Static anti-cheating scan | `files=3 violations=0` (comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, metaprogramming). |
+| Lean kernel build | PASS — verified with `lake build` (`0` `sorry` in proof modules; axioms: `propext`, `Classical.choice`, `Quot.sound`). |
+| Static anti-cheating scan | PASS (`files=3 violations=0`) — comment-stripped scan for `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`, `opaque`, `partial def`, and metaprogramming (`Challenge.lean` target stubs exempt from `sorry` only). |
 | GitHub Actions preflight | [`.github/workflows/palomar-preflight.yml`](.github/workflows/palomar-preflight.yml) runs Palomar Mechanical Preflight on `main`. |
-| Independent computational cross-check | [`scripts/verify_generalized_petersen.py`](scripts/verify_generalized_petersen.py) |
+| Companion computational sanity check | PASS — [`scripts/verify_generalized_petersen.py`](scripts/verify_generalized_petersen.py) (finite/numerical checks accompanying the paper proof, not a formal proof; requires `pip install python-sat`). |
 
 ## How to verify
+
+**Prerequisites:**
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.33.1` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Python 3.10+:** Install required packages: `pip install python-sat`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/garcia-marco-knauer-generalized-petersen
 cd garcia-marco-knauer-generalized-petersen
 lake exe cache get   # fetch prebuilt Mathlib .olean files
 lake build
+python3 -m pip install python-sat
 python3 scripts/verify_generalized_petersen.py
 ```
 

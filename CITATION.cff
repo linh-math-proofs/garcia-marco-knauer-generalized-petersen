@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this work or its formalization, please cite it as below."
 title: "Affirmative Resolution of Conjectures 3.18 and 4.1 on Generalized Petersen Graphs"
+version: "1.0.0"
 type: software
 authors:
   - given-names: "Linh V. H."
     family-names: "Le"
     orcid: "https://orcid.org/0009-0009-4743-5806"
-abstract: "In *Journal of Algebraic Combinatorics* 59 (2024), García-Marco and Knauer (arXiv:2202.06785) conjectured that the generalized Petersen graph G(n,k) (0 < k < n/2) is a monoid graph (M,C) with |C| = 2 if and only if (n,k) ∈ \\(5,2), (10,3)\\, k^2 1 n, or k^2 k n (Conjecture 3.18), and that the image of any endomorphism of a non-bipartite generalized Petersen graph is a retract (Conjecture 4.1). We prove both conjectures in the affirmative: for Conjecture 4.1 we classify all proper endomorphism images of non-bipartite G(n,k) via parity and Chinese remainder walk bounds and construct explicit modular retractions onto each, and for Conjecture 3.18 we unconditionally rule out the remaining open branch Lemma 3.17(e)."
+abstract: "In Journal of Algebraic Combinatorics 59 (2024), García-Marco and Knauer (arXiv:2202.06785) conjectured that the generalized Petersen graph G(n,k) (0 < k < n/2) is a monoid graph (M,C) with |C| = 2 if and only if (n,k) ∈ \\(5,2), (10,3)\\, k^2 1 n, or k^2 k n (Conjecture 3.18), and that the image of any endomorphism of a non-bipartite generalized Petersen graph is a retract (Conjecture 4.1). We prove both conjectures in the affirmative: for Conjecture 4.1 we classify all proper endomorphism images of non-bipartite G(n,k) via parity and Chinese remainder walk bounds and construct explicit modular retractions onto each, and for Conjecture 3.18 we unconditionally rule out the remaining open branch Lemma 3.17(e)."
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/garcia-marco-knauer-generalized-petersen"
 date-released: "2026-12-11"
@@ -14,7 +15,13 @@ keywords:
   - "mathematics"
 references:
   - type: article
-    title: "Source problem arXiv:2202.06785"
+    title: "Beyond symmetry in generalized Petersen graphs"
+    authors:
+      - given-names: "Ignacio"
+        family-names: "García-Marco"
+      - given-names: "Kolja"
+        family-names: "Knauer"
+    year: 2022
     identifiers:
       - type: other
         value: "arXiv:2202.06785"
